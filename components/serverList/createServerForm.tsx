@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { JSX, useCallback, useEffect, useRef, useState } from "react";
-import CloseIcon from "../icons";
+import {CloseIcon} from "../icons";
 import { useSearchParams } from "next/navigation";
 import { UserObject } from "@/models/UserObject";
 import { useChatContext } from "stream-chat-react";

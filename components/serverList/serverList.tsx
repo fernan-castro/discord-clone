@@ -23,18 +23,10 @@ export default function ServerList(): JSX.Element {
         const serverSet: Set<DiscordServer> = new Set (
             channels
             .map((channel: Channel) => {
-
-                //como taba antes (sin el custom data variable)
-                // id: channel.data?.data?.id,
-                //     name: (channel.data?.data?.server as string) ?? 'Unknown',
-                //     image: channel.data?.data?.image,
-
-                const customData = channel.data as any;
-
                 return {
-                    id: channel.id ?? '',
-                    name: (customData?.server as string) ?? 'Unknown',
-                    image: customData?.image as string | undefined,
+                    id: channel.data?.data?.id,
+                    name: (channel.data?.data?.server as string) ?? 'Unknown',
+                    image: channel.data?.data?.image,
                 };
             })
             .filter((server: DiscordServer) => server.name !== 'Unknown')
@@ -52,8 +44,9 @@ export default function ServerList(): JSX.Element {
 
     useEffect(() => {
         loadServerList();
-    }, [setServerList]);
+    }, [loadServerList]);
 
+    console.log("Server ids:", serverList.map(s =>s.id));
     return (
         <div className='bg-gray-300 h-full flex flex-col items-center'>
             <button className={`block p-3 aspect-square sidebar-icon border-b-2 border-b-gray-300 ${
