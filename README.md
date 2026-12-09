@@ -35,17 +35,17 @@ Then run `npm install` and `npm run dev`.
 
 #TODO (frontend)
 - [ ] home/welcome page
-- [ ] sign in buttons
+- [x] sign in buttons
 - [ ] general app page
 
 
 
 #TODO (backend)
-- [ ] usernames and show them instead of emails
+- [x] usernames and show them instead of emails
 - [x] text channels
 - [x] voice and video channels
 - [ ] finish servers buttons (settings, etc.)
-- [ ] check limits on storage, connections, users, etc.
+- [x] check limits on storage, connections, users, etc.
 
 
 #TODO (vercel)
