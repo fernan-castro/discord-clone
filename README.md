@@ -1,3 +1,38 @@
+# Shear
+
+A Discord-style chat app: servers, text channels, direct messages and
+voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
+(messages) and Stream Video (calls), styled with Tailwind CSS.
+
+## Setup
+
+Create a `.env.local` file in the project root:
+
+```
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=...
+CLERK_SECRET_KEY=...
+
+# The same Stream app is used for chat AND video
+NEXT_PUBLIC_STREAM_API_KEY=...
+STREAM_API_KEY=...
+STREAM_API_SECRET=...
+```
+
+Then run `npm install` and `npm run dev`.
+
+## How voice channels work
+
+- A voice channel is a Stream Video call of type `default`. It is tagged
+  with `custom.serverName`, so `videoClient.queryCalls` can find all
+  voice channels of a server (`hooks/useVoiceChannels.ts`).
+- Create one from the `+` next to **Voice Channels** or from the server
+  menu (**Create Voice Channel**).
+- Clicking a voice channel joins it (mic on, camera off). You stay
+  connected while you browse text channels; the **Voice Connected** panel
+  at the bottom left lets you go back to the call, turn your camera on or
+  hang up. The voice connection lives in `contexts/voiceContext.tsx`.
+- The mic and headphone buttons next to your name mute / deafen you.
+
 #TODO (frontend)
 - [ ] home/welcome page
 - [ ] sign in buttons
@@ -7,8 +42,8 @@
 
 #TODO (backend)
 - [ ] usernames and show them instead of emails
-- [ ] text channels
-- [ ] voice and video channels
+- [x] text channels
+- [x] voice and video channels
 - [ ] finish servers buttons (settings, etc.)
 - [ ] check limits on storage, connections, users, etc.
 

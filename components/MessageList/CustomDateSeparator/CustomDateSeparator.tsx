@@ -1,20 +1,16 @@
 import { JSX } from "react";
 import { DateSeparatorProps } from "stream-chat-react";
 
-export default function CustomDateSeparator(
-    props: DateSeparatorProps
-): JSX.Element {
+export default function CustomDateSeparator(props: DateSeparatorProps): JSX.Element {
     const { date } = props;
 
-    function formatDate(date: Date): string {
-        return `${date.toLocaleDateString('en-US', { dateStyle: 'long' })}`;
-    }
-
     return (
-        <div className="border-b-2 relative flex items-center justify-center my-6">
-            <span className="absolute left-auto right-auto text-xs font-semibold text-gray-500 bg-white px-2">
-                {formatDate(date)}
+        <div className="mx-4 my-4 flex items-center gap-2" role="separator">
+            <div className="h-px flex-1 bg-shear-border" />
+            <span className="text-xs font-semibold text-shear-faint">
+                {date.toLocaleDateString("en-US", { dateStyle: "long" })}
             </span>
+            <div className="h-px flex-1 bg-shear-border" />
         </div>
     );
 }

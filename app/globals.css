@@ -1,137 +1,445 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------ */
+/*  Shear design tokens                                                */
+/*  Use them as Tailwind classes: bg-shear-main, text-shear-muted, ... */
+/*  or in CSS as var(--color-shear-main).                              */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-shear-rail: #1e1f22;      /* server list (far left) */
+  --color-shear-sidebar: #2b2d31;   /* channel list */
+  --color-shear-main: #313338;      /* chat area */
+  --color-shear-panel: #232428;     /* user panel at the bottom of the sidebar */
+  --color-shear-input: #383a40;     /* text inputs, message box */
+  --color-shear-hover: #35373c;     /* hovered rows */
+  --color-shear-active: #404249;    /* selected rows */
+  --color-shear-floating: #111214;  /* menus, tooltips, call background */
+  --color-shear-border: #3f4147;
 
-  --discord-purple: #7289da;
+  --color-shear-text: #dbdee1;
+  --color-shear-strong: #f2f3f5;
+  --color-shear-muted: #949ba4;
+  --color-shear-faint: #80848e;
+
+  --color-shear-accent: #5865f2;
+  --color-shear-accent-hover: #4752c4;
+  --color-shear-green: #23a55a;
+  --color-shear-red: #f23f43;
+  --color-shear-yellow: #f0b232;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-shear-rail);
+  color: var(--color-shear-text);
+  font-family: var(--font-sans);
+  overflow: hidden;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: 5rem auto 1fr;
+/* Thin, dark scrollbars everywhere */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1a1b1e transparent;
 }
 
-.rounded-icon {
-  @apply transition-all ease-in-out duration-200 aspect-square object-cover;
-  border-radius: 50%;
-
+::selection {
+  background: rgb(88 101 242 / 0.45);
 }
 
-.rounded-icon:hover {
-  border-radius: 1rem;
+/* Component classes live in a layer so Tailwind utilities can override them. */
+@layer components {
+  /* ------------------------------------------------------------------ */
+  /*  App layout: server rail | channel sidebar | main area              */
+  /* ------------------------------------------------------------------ */
+  .layout {
+    display: grid;
+    grid-template-columns: 72px 240px minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Server rail                                                        */
+  /* ------------------------------------------------------------------ */
+  .rounded-icon {
+    @apply aspect-square object-cover transition-all duration-200 ease-out;
+    border-radius: 50%;
+  }
+
+  .sidebar-icon:hover .rounded-icon,
+  .selected-icon .rounded-icon {
+    border-radius: 16px;
+  }
+
+  .sidebar-icon {
+    @apply relative flex w-full items-center justify-center transition-all duration-200 ease-out;
+  }
+
+  /* The little white pill on the left of a server icon */
+  .sidebar-icon::before {
+    @apply transition-all duration-200 ease-out;
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 4px;
+    height: 0;
+    border-radius: 0 4px 4px 0;
+    background: var(--color-shear-strong);
+  }
+
+  .sidebar-icon:hover::before {
+    height: 20px;
+  }
+
+  .selected-icon::before,
+  .selected-icon:hover::before {
+    height: 40px;
+  }
+
+  /* Server name tooltip on hover (see RailTooltip.tsx) */
+  .server-tooltip {
+    @apply pointer-events-none fixed left-[80px] z-50 -translate-y-1/2 rounded-md px-3 py-2 text-sm font-semibold whitespace-nowrap shadow-xl;
+    background: var(--color-shear-floating);
+    color: var(--color-shear-strong);
+    animation: tooltip-in 100ms ease-out;
+  }
+
+  .server-tooltip::before {
+    @apply absolute top-1/2 -left-1 h-2 w-2 -translate-y-1/2 rotate-45;
+    background: var(--color-shear-floating);
+    content: '';
+  }
+
+  @keyframes tooltip-in {
+    from {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Channel sidebar                                                    */
+  /* ------------------------------------------------------------------ */
+  .channel-row {
+    @apply flex w-full items-center gap-1.5 rounded px-2 py-1.5 text-left text-[15px] font-medium transition-colors duration-100;
+    color: var(--color-shear-faint);
+  }
+
+  .channel-row:hover {
+    background: var(--color-shear-hover);
+    color: var(--color-shear-text);
+  }
+
+  .channel-row--unread {
+    color: var(--color-shear-strong);
+  }
+
+  .channel-row--active,
+  .channel-row--active:hover {
+    background: var(--color-shear-active);
+    color: var(--color-shear-strong);
+  }
+
+  .channel-row--connected {
+    color: var(--color-shear-text);
+  }
+
+  /* White dot on the left edge for channels with unread messages */
+  .channel-container {
+    @apply relative;
+  }
+
+  .channel-container::before {
+    @apply absolute top-1/2 -left-2 block h-2 w-1 -translate-y-1/2 rounded-r-full;
+    background: var(--color-shear-strong);
+    content: '';
+  }
+
+  /* Green dot on avatars of people who are online */
+  .online-icon::after {
+    @apply absolute -right-0.5 -bottom-0.5 block h-3.5 w-3.5 rounded-full;
+    background: var(--color-shear-green);
+    border: 3px solid var(--color-shear-panel);
+    content: '';
+  }
+
+  /* Red diagonal line through an icon = turned off (mic muted, deafened) */
+  .muted-mic,
+  .inactive-icon {
+    @apply relative;
+  }
+
+  .muted-mic::after,
+  .inactive-icon::after {
+    @apply absolute top-1/2 left-1/2 block h-[2px] w-[130%] rounded-full;
+    background: var(--color-shear-red);
+    box-shadow: 0 0 0 1.5px var(--color-shear-panel);
+    transform: translate(-50%, -50%) rotate(-45deg);
+    content: '';
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Dialogs (create server / create channel)                           */
+  /* ------------------------------------------------------------------ */
+  dialog.shear-dialog {
+    @apply m-auto overflow-hidden rounded-lg p-0 shadow-2xl;
+    width: min(30rem, calc(100vw - 2rem));
+    background: var(--color-shear-main);
+    color: var(--color-shear-text);
+  }
+
+  dialog.shear-dialog::backdrop {
+    background: rgb(0 0 0 / 0.7);
+  }
+
+  .labelTitle {
+    @apply text-xs font-bold tracking-wide uppercase;
+    color: var(--color-shear-muted);
+  }
+
+  .shear-input {
+    @apply w-full rounded-[3px] px-3 py-2.5 text-[15px] outline-none;
+    background: var(--color-shear-rail);
+    color: var(--color-shear-text);
+  }
+
+  .shear-input::placeholder {
+    color: var(--color-shear-faint);
+  }
+
+  .shear-input:focus-visible {
+    outline: 2px solid var(--color-shear-accent);
+    outline-offset: -2px;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    @apply h-5 w-5 shrink-0 cursor-pointer;
+    accent-color: var(--color-shear-accent);
+  }
+
+  .btn-primary {
+    @apply rounded-[3px] px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150;
+    background: var(--color-shear-accent);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-shear-accent-hover);
+  }
+
+  .btn-primary:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .btn-link {
+    @apply px-4 py-2.5 text-sm font-medium text-white hover:underline;
+  }
+
+  /* Generic icon button (sidebar bottom bar, headers) */
+  .icon-btn {
+    @apply flex h-8 w-8 items-center justify-center rounded transition-colors duration-100;
+    color: var(--color-shear-muted);
+  }
+
+  .icon-btn:hover {
+    background: var(--color-shear-active);
+    color: var(--color-shear-text);
+  }
 }
 
-.sidebar-icon {
-  @apply flex items-center justify-center w-full relative transition-all ease-in-out duration-200;
+/* ------------------------------------------------------------------ */
+/*  Stream Chat: match the Shear palette                               */
+/* ------------------------------------------------------------------ */
+.str-chat.str-chat__theme-dark,
+.str-chat__theme-dark {
+  --str-chat__font-family: var(--font-sans);
+  --str-chat__primary-color: var(--color-shear-accent);
+  --str-chat__active-primary-color: var(--color-shear-accent-hover);
+  --str-chat__primary-color-low-emphasis: #3c45a5;
+  --str-chat__primary-overlay-color: rgb(88 101 242 / 0.6);
+  --str-chat__primary-surface-color: rgb(88 101 242 / 0.3);
+  --str-chat__primary-surface-color-low-emphasis: rgb(88 101 242 / 0.12);
+  --str-chat__background-color: var(--color-shear-main);
+  --str-chat__secondary-background-color: var(--color-shear-main);
+  --str-chat__surface-color: var(--color-shear-active);
+  --str-chat__secondary-surface-color: var(--color-shear-input);
+  --str-chat__tertiary-surface-color: var(--color-shear-sidebar);
+  --str-chat__text-color: var(--color-shear-text);
+  --str-chat__text-low-emphasis-color: var(--color-shear-muted);
+  --str-chat__disabled-color: var(--color-shear-active);
+  --str-chat__danger-color: var(--color-shear-red);
+  --str-chat__unread-badge-color: var(--color-shear-red);
+  --str-chat__message-highlight-color: rgb(240 178 50 / 0.12);
+  --str-chat__box-shadow-color: rgb(0 0 0 / 0.6);
+  --str-chat__channel-list-background-color: var(--color-shear-sidebar);
+  --str-chat__thread-background-color: var(--color-shear-sidebar);
+  --str-chat__thread-header-background-color: var(--color-shear-sidebar);
+  --str-chat__message-input-background-color: var(--color-shear-main);
 }
 
-.sidebar-icon::before {
-  @apply transition-all duration-200 ease-in-out;
-  --content-height: 0rem;
-  --content-width: 0rem;
-  --offset: -0.4rem;
-  content: '';
-  display: block;
-  height: var(--content-height);
-  width: var(--content-width);
-  background: black;
-  position: absolute;
-  border-radius: 3px;
-  left: var(--offset);
+/* The default channel list wrapper: we draw our own, so just make it fit */
+.str-chat__channel-list {
+  width: 100% !important;
+  height: 100%;
+  border: none !important;
+  background: var(--color-shear-sidebar) !important;
 }
 
-.sidebar-icon:hover::before {
-  --content-height: 1.25rem;
-  --content-width: 0.5rem;
-  --offset: -0.15rem;
+.str-chat__channel,
+.str-chat__main-panel,
+.str-chat__main-panel-inner {
+  height: 100%;
 }
 
-.selected-icon::before {
-  --content-height: 2rem;
-  --content-width: 0.5rem;
-  --offset: -0.15rem;
+.str-chat__list {
+  background: var(--color-shear-main);
+  padding-bottom: 0.5rem;
 }
 
-::backdrop {
-  background-image: linear-gradient(-45deg, #7289da, rebeccapurple);
-  opacity: 0.5;
+.str-chat__ul .str-chat__li {
+  margin: 0;
+  padding: 0;
 }
 
-.labelTitle {
-  @apply uppercase text-sm font-bold text-gray-600
+/* Let our messages use the full width */
+.str-chat__list .str-chat__message-list-scroll {
+  padding: 0 !important;
 }
 
-input,
-select {
-  @apply w-full p-2 rounded;
+.str-chat__list .str-chat__message-list-scroll .str-chat__ul {
+  max-width: none !important;
 }
 
-input[type='text'] {
-  @apply bg-transparent outline-transparent
+.str-chat__message-replies-count-button {
+  @apply mt-1 text-[13px] font-semibold;
+  color: #00a8fc !important;
 }
 
-input[type='text']:focus {
-  outline: none;
+.str-chat__message-replies-count-button:hover {
+  text-decoration: underline;
 }
 
-input[type='checkbox'] {
-  @apply w-6 h-6;
-  accent-color: black;
+/* Message box at the bottom */
+.str-chat__message-input {
+  padding: 0 1rem 1.5rem !important;
+  background: var(--color-shear-main) !important;
 }
 
-dialog {
-  width: clapm(30rem, 50%, 50rem);
+.str-chat__message-input .str-chat__message-textarea-container {
+  border: none !important;
+  border-radius: 8px !important;
+  background: var(--color-shear-input) !important;
 }
 
-.discord-icon {
-  @apply bg-white p-3 w-full h-full;
-  background: url('../assets/discord-black.svg') no-repeat center center, white;
-  background-origin: content-box;
+.str-chat__message-input .str-chat__message-textarea {
+  color: var(--color-shear-text) !important;
+  font-size: 15px;
 }
 
-.discord-icon:hover {
-  background: url('../assets/discord-white.svg') no-repeat center center,
-  var(--discord-purple);
-  --offset: 1.5rem;
-  background-origin: content-box;
+.str-chat__message-input .str-chat__message-textarea::placeholder {
+  color: var(--color-shear-faint);
 }
 
-.channel-container {
-  @apply relative;
+.str-chat__message-input .str-chat__file-input-container,
+.str-chat__message-input .str-chat__attachment-selector__menu-button {
+  color: var(--color-shear-muted);
 }
 
-.channel-container::before {
-  @apply block absolute h-2 w-3 -left-4 bg-gray-700 rounded-xl;
-  content: '';
+/* Text of a message (rendered by Stream's MessageText, which supports markdown) */
+.shear-message-text {
+  @apply text-[15px] leading-[1.375rem] break-words;
+  color: var(--color-shear-text);
 }
 
-.online-icon::after {
-  @apply block absolute h-4 w-4 bg-green-600 bottom-0 right-0 rounded-full border-2 border-gray-200;
-  content: '';
+.shear-message-text p {
+  margin: 0;
 }
 
-.inactive-icon::after {
-  @apply block absolute h-full w-0.5 bg-red-400 rotate-45 rounded-xl m-2;
-  content: '';
+.shear-message-text a {
+  color: #00a8fc;
+}
+
+.shear-message-text a:hover {
+  text-decoration: underline;
+}
+
+.shear-message-text code {
+  @apply rounded px-1 py-0.5 text-[85%];
+  background: var(--color-shear-rail);
+  font-family: var(--font-mono);
+}
+
+.shear-message-text pre {
+  @apply my-1 overflow-x-auto rounded p-2;
+  background: var(--color-shear-panel);
+}
+
+.shear-message-text pre code {
+  background: none;
+  padding: 0;
+}
+
+.shear-message-text ul,
+.shear-message-text ol {
+  @apply my-1 ml-6;
+  list-style: revert;
+}
+
+.shear-message-text blockquote {
+  @apply my-1 border-l-4 pl-3;
+  border-color: var(--color-shear-border);
+}
+
+.str-chat__message-mention {
+  @apply rounded px-0.5 font-medium;
+  background: rgb(88 101 242 / 0.3);
+  color: #c9cdfb;
+}
+
+/* Typing indicator & "new messages" pill */
+.str-chat__typing-indicator {
+  background: transparent !important;
+}
+
+/* Thread side panel */
+.str-chat__thread-container,
+.str-chat__thread {
+  background: var(--color-shear-sidebar) !important;
+  border-left: 1px solid rgb(0 0 0 / 0.25) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Stream Video: match the Shear palette                              */
+/* ------------------------------------------------------------------ */
+.str-video.shear-call {
+  --str-video__primary-color: var(--color-shear-accent);
+  --str-video__button-primary-base: var(--color-shear-input);
+  --str-video__button-primary-hover: var(--color-shear-accent-hover);
+  --str-video__button-default-base: var(--color-shear-input);
+  --str-video__button-default-hover: #4e5058;
+  --str-video__background-color1: var(--color-shear-rail);
+  --str-video__background-color2: var(--color-shear-sidebar);
+  --str-video__background-color4: var(--color-shear-floating);
+  --str-video__background-color5: var(--color-shear-sidebar);
+  --str-video__base-color6: var(--color-shear-input);
+  --str-video__danger-color: var(--color-shear-red);
+  --str-video__alert-warning: var(--color-shear-red);
+  --str-video__alert-success: var(--color-shear-green);
+  --str-video__font-family: var(--font-sans);
+  font-family: var(--font-sans);
+  color: var(--color-shear-text);
+}
+
+.str-video.shear-call .str-video__call-controls {
+  @apply gap-2 rounded-xl px-3 py-2;
+  background: var(--color-shear-panel);
 }
