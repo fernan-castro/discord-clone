@@ -63,8 +63,18 @@ body {
   .layout {
     display: grid;
     grid-template-columns: 72px 240px minmax(0, 1fr);
+    /* One row exactly as tall as the window. Without this the row grows with
+       the messages and pushes the message box and user panel off screen. */
+    grid-template-rows: minmax(0, 1fr);
     height: 100vh;
     height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* Each column fills the window height and scrolls inside itself */
+  .layout > * {
+    min-height: 0;
+    height: 100%;
   }
 
   /* ------------------------------------------------------------------ */
@@ -294,10 +304,25 @@ body {
   background: var(--color-shear-sidebar) !important;
 }
 
+/* Text channel: header and message box stay put, only the messages scroll */
 .str-chat__channel,
+.str-chat__container,
 .str-chat__main-panel,
 .str-chat__main-panel-inner {
   height: 100%;
+  min-height: 0;
+}
+
+.str-chat__main-panel,
+.str-chat__main-panel-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.str-chat__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .str-chat__list {
