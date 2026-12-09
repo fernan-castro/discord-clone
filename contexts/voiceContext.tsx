@@ -64,7 +64,6 @@ export function VoiceContextProvider({ children }: { children: React.ReactNode }
         if (!videoClient || !active) return;
 
         const newCall = videoClient.call('default', active.callId);
-        setCall(newCall);
         // Set when this effect is cleaned up (you left, switched channel, or
         // React re-ran the effect), so a late result is ignored.
         let cancelled = false;
@@ -77,6 +76,8 @@ export function VoiceContextProvider({ children }: { children: React.ReactNode }
                 await newCall.microphone.disable();
             }
             if (cancelled) return;
+            // Shows the "Connecting…" view and the Voice Connected panel
+            setCall(newCall);
             await newCall.join();
             if (deafenedRef.current) {
                 newCall.speaker.setVolume(0);

@@ -24,7 +24,7 @@ export async function POST(request: Request) {
         return Response.error();
     }
 
-    const user = await serverClient.upsertUser({
+    await serverClient.upsertUser({
         id: userId,
         role: 'user',
         name: email,
