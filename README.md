@@ -4,43 +4,27 @@ A Discord-style chat app: servers, text channels, direct messages and
 voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 (messages) and Stream Video (calls), styled with Tailwind CSS.
 
-## Setup
+---
 
-Create a `.env.local` file in the project root:
+## TODO — before production
 
-```
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=...
-CLERK_SECRET_KEY=...
+### Accounts & keys
+- [ ] Create a **Clerk production instance** (needs a domain I own; `*.vercel.app` doesn't work)
+- [ ] Set up **Google sign-in for production** in Clerk (production needs my own Google OAuth client ID/secret)
+- [ ] Clerk: usernames on + required, sign-in with username on (same as dev)
+- [ ] Clerk: set sign-up to **Restricted / invite-only** so only invited friends can join
+- [ ] Create a **separate Stream app for production** (keep the current one for dev/testing)
+- [ ] Stream (prod app): make sure **Video is enabled**
+- [ ] Stream (prod app): check "Disable Auth Checks" is **OFF**
+- [ ] Stream (prod app): check channel and call permissions (who can create channels, join calls)
+- [ ] Check free-tier limits: Stream (users, call minutes, storage), Clerk (monthly users), Vercel Hobby
 
-# The same Stream app is used for chat AND video
-NEXT_PUBLIC_STREAM_API_KEY=...
-STREAM_API_KEY=...
-STREAM_API_SECRET=...
-```
-
-Then run `npm install` and `npm run dev`.
-
-## How voice channels work
-
-- A voice channel is a Stream Video call of type `default`. It is tagged
-  with `custom.serverName`, so `videoClient.queryCalls` can find all
-  voice channels of a server (`hooks/useVoiceChannels.ts`).
-- Create one from the `+` next to **Voice Channels** or from the server
-  menu (**Create Voice Channel**).
-- Clicking a voice channel joins it (mic on, camera off). You stay
-  connected while you browse text channels; the **Voice Connected** panel
-  at the bottom left lets you go back to the call, turn your camera on or
-  hang up. The voice connection lives in `contexts/voiceContext.tsx`.
-- The mic and headphone buttons next to your name mute / deafen you.
-
-#TODO (frontend)
+### TODO (frontend)
 - [ ] home/welcome page
 - [x] sign in buttons
 - [ ] general app page
 
-
-
-#TODO (backend)
+### TODO (backend)
 - [x] usernames and show them instead of emails
 - [x] text channels
 - [x] voice and video channels
@@ -48,23 +32,67 @@ Then run `npm install` and `npm run dev`.
 - [x] check limits on storage, connections, users, etc.
 
 
-#TODO (vercel)
-- [ ] turn on analytics
+### Hosting (Vercel)
+- [ ] Import the GitHub repo into Vercel
+- [ ] Add environment variables in Vercel (production keys, not dev ones):
+  - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY`
+  - `NEXT_PUBLIC_STREAM_API_KEY` / `STREAM_API_KEY` / `STREAM_API_SECRET`
+- [ ] Connect my domain to Vercel, then add it to Clerk's production instance (DNS records)
+- [ ] Never commit `.env.local` (already in `.gitignore`)
 
-#TODO (security)
-- [ ] (not yet defined)
+### Security
+- [x] `/api/token` and `/api/register-user` only work for the signed-in user
+- [x] Emails are no longer shown to other users
+- [x] Critical / high npm vulnerabilities fixed
+- [ ] Make Stream tokens expire (e.g. 24h) and refresh them automatically
+- [ ] Run `npm audit` one last time; don't use `--force`
+
+### Code clean-up
+- [ ] Remove leftover `console.log`s (e.g. `hooks/useClient.ts`)
+- [ ] Remove unused image hosts in `next.config.ts` (unsplash)
+- [ ] `npm run lint` and `npm run build` pass with no errors
+
+### Test before launch (on the Vercel preview URL)
+- [ ] Sign up with email and with Google; username screen works
+- [ ] Create a server, text channel and voice channel
+- [ ] Send messages, reactions, thread replies, delete a message
+- [ ] Voice call with 2+ people **on different networks** (not the same Wi-Fi)
+- [ ] Camera, screen share, mute/deafen, leave and rejoin a call
+- [ ] Try on a phone (Chrome on Android, Safari on iPhone)
+- [ ] Camera/mic permission prompts work (they need HTTPS; Vercel has it)
+
+## TODO — launch day
+- [ ] Delete test users: Clerk dashboard → Users, Stream dashboard → Users / Explorer
+  (or skip this: fresh production instances start empty)
+- [ ] Delete test channels and voice channels in the Stream dashboard
+- [ ] Sign up myself first on the production site and pick my username
+- [ ] Invite friends (Clerk invitations / allowlist)
+- [ ] First test run together: chat + voice call
+
+## TODO — after launch (with friends)
+- [ ] Collect feedback and bugs in a list (or GitHub Issues)
+- [ ] Check Vercel logs and Stream / Clerk dashboards for errors and usage
+- [ ] Phone layout (drawer sidebar, bigger buttons, long-press message menu)
+- [ ] Sound effects (join/leave voice, mute, new message, @mention ping)
+- [ ] Start DMs and DM calls
+- [ ] Make server menu items work (invite people, settings, leave server)
+- [ ] Unread / mention badges on servers
+- [ ] Member list with online / offline
+- [ ] Edit messages, file uploads, emoji picker, GIFs, typing indicator
+- [ ] Audio/video device settings, push-to-talk, noise cancellation
+- [ ] Profile pictures, status (online / idle / do not disturb)
+- [ ] Turn on Vercel Analytics
+
+---
+
+## Running locally
+`npm install` then `npm run dev`. Keys go in `.env.local` (dev Clerk instance + dev Stream app).
+
+---
 
 
-#TODO 
 
-
-
-
-
-
-
-
-------------------------------------------------------------------------------------------------------------------------------------
+---
 
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
