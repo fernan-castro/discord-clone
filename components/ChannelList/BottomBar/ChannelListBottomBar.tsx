@@ -1,19 +1,33 @@
 import { useClerk } from "@clerk/nextjs";
 import { JSX, useEffect, useRef, useState } from "react";
 import { StreamCall, useCallStateHooks } from "@stream-io/video-react-sdk";
-import { Settings, Leave, Mic, Speaker } from "@/components/icons";
+import { Settings, Leave, Mic, Pen, Speaker } from "@/components/icons";
 import { useChatContext } from "stream-chat-react";
 import { useVoiceContext } from "@/contexts/voiceContext";
 import Avatar from "@/components/Avatar";
 import ChannelListMenuRow from "../TopBar/ChannelListMenuRow";
 import VoiceStatusPanel from "./VoiceStatusPanel";
+import EditProfileDialog from "@/components/Profile/EditProfileDialog";
 
 export default function ChannelListBottomBar(): JSX.Element {
     const { client } = useChatContext();
     const { call } = useVoiceContext();
     const [menuOpen, setMenuOpen] = useState(false);
+    const [profileOpen, setProfileOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const { signOut } = useClerk();
+
+    // Re-render when your own profile changes (e.g. after Edit Profile)
+    const [, setVersion] = useState(0);
+    useEffect(() => {
+        const subscription = client.on("user.updated", (event) => {
+            if (event.user?.id === client.userID) setVersion((version) => version + 1);
+        });
+        return () => subscription.unsubscribe();
+    }, [client]);
+
+    const displayName = client.user?.name || client.user?.username || client.user?.id;
+    const username = client.user?.username;
 
     // Close the menu when clicking anywhere else
     useEffect(() => {
@@ -42,17 +56,17 @@ export default function ChannelListBottomBar(): JSX.Element {
                 >
                     <div className={`relative shrink-0 ${client.user?.online ? "online-icon" : ""}`}>
                         <Avatar
-                            name={client.user?.name || client.user?.id}
+                            name={displayName}
                             image={client.user?.image as string | undefined}
                             size={32}
                         />
                     </div>
                     <p className="flex min-w-0 flex-col leading-tight">
                         <span className="truncate text-sm font-medium text-shear-strong">
-                            {client.user?.name}
+                            {displayName}
                         </span>
                         <span className="truncate text-xs text-shear-muted">
-                            {client.user?.online ? "Online" : "Offline"}
+                            {username ? `@${username}` : client.user?.online ? "Online" : "Offline"}
                         </span>
                     </p>
                 </button>
@@ -65,12 +79,49 @@ export default function ChannelListBottomBar(): JSX.Element {
                     <IdleMicButton />
                 )}
                 <DeafenButton />
-                <button type="button" className="icon-btn" title="User settings" aria-label="User settings">
+                <button
+                    type="button"
+                    className="icon-btn"
+                    title="Edit profile"
+                    aria-label="Edit profile"
+                    onClick={() => setProfileOpen(true)}
+                >
                     <Settings className="h-5 w-5" />
                 </button>
 
                 {menuOpen && (
-                    <div className="absolute bottom-full left-2 z-20 mb-2 w-56 rounded-md bg-shear-floating p-1.5 shadow-2xl">
+                    <div className="absolute right-2 bottom-full left-2 z-20 mb-2 rounded-md bg-shear-floating p-1.5 shadow-2xl">
+                        <div className="flex items-center gap-3 px-2 pt-2 pb-3">
+                            <Avatar
+                                name={displayName}
+                                image={client.user?.image as string | undefined}
+                                size={40}
+                            />
+                            <p className="min-w-0 leading-tight">
+                                <span className="block truncate font-semibold text-shear-strong">
+                                    {displayName}
+                                </span>
+                                {username && (
+                                    <span className="block truncate text-sm text-shear-muted">
+                                        @{username}
+                                    </span>
+                                )}
+                            </p>
+                        </div>
+                        <span className="mx-1 mb-1 block h-px bg-shear-border/60" />
+                        <button
+                            type="button"
+                            className="block w-full"
+                            onClick={() => {
+                                setMenuOpen(false);
+                                setProfileOpen(true);
+                            }}
+                        >
+                            <ChannelListMenuRow
+                                name="Edit Profile"
+                                icon={<Pen className="h-[18px] w-[18px]" />}
+                            />
+                        </button>
                         <button type="button" className="block w-full" onClick={() => signOut()}>
                             <ChannelListMenuRow
                                 name="Sign Out"
@@ -82,6 +133,8 @@ export default function ChannelListBottomBar(): JSX.Element {
                     </div>
                 )}
             </div>
+
+            <EditProfileDialog open={profileOpen} onClose={() => setProfileOpen(false)} />
         </div>
     );
 }

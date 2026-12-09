@@ -1,11 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { SignInButton, SignUpButton, useUser } from "@clerk/nextjs";
 import { User } from "stream-chat";
 import MyChat from "@/components/MyChat";
 import { ShearLogo } from "@/components/icons";
 import FullScreenLoader from "@/components/FullScreenLoader";
+import ProfileForm from "@/components/Profile/ProfileForm";
+import { syncProfile } from "@/lib/syncProfile";
 
 type HomeState = {
   apiKey: string;
@@ -18,67 +20,48 @@ export default function Home() {
   const [homeState, setHomeState] = useState<HomeState | undefined>();
   const [error, setError] = useState<string | undefined>();
 
-  // The server works out who you are from your Clerk session,
-  // so these requests don't send a user id.
-  const registerUser = useCallback(async () => {
-    const response = await fetch("/api/register-user", { method: "POST" });
-    if (!response.ok) {
-      throw new Error(`Registering with Stream failed (${response.status})`);
-    }
-    return await response.json();
-  }, []);
+  const userId = clerkUser?.id;
+  const hasUsername = !!clerkUser?.username;
 
   useEffect(() => {
-    // 1. Wait for Clerk to load a signed-in user
-    if (!clerkUser) return;
+    // 1. Wait for Clerk to load a signed-in user who has a username
+    if (!userId || !hasUsername) return;
 
-    const getUserToken = async (userId: string, userName: string) => {
+    const init = async () => {
+      // 2. Copy the profile (display name, username, picture) to Stream
+      const profile = await syncProfile();
+
+      // 3. Get a Stream token (works for both chat and video)
       const response = await fetch("/api/token", { method: "POST" });
       if (!response.ok) {
         throw new Error(`Getting a Stream token failed (${response.status})`);
       }
-      const responseBody = await response.json();
-      const token = responseBody.token;
-
+      const { token } = await response.json();
       if (!token) {
         throw new Error("Token not found");
       }
-
-      const user: User = {
-        id: userId,
-        name: userName,
-        image: `https://getstream.io/random_png/?id=${userId}&name=${encodeURIComponent(userName)}`,
-      };
 
       const apiKey = process.env.NEXT_PUBLIC_STREAM_API_KEY;
       if (!apiKey) {
         throw new Error("NEXT_PUBLIC_STREAM_API_KEY is not set");
       }
+
+      const user: User = {
+        id: profile.userId,
+        name: profile.name,
+        username: profile.username,
+        image: profile.image,
+      };
       setHomeState({ apiKey, user, token });
-    };
-
-    const init = async () => {
-      // 2. Register the user with Stream the first time they sign in
-      if (!clerkUser.publicMetadata?.streamRegistered) {
-        await registerUser();
-        // Refresh the Clerk user so publicMetadata.streamRegistered is true
-        await clerkUser.reload();
-      }
-
-      // 3. Get a Stream token (works for both chat and video)
-      await getUserToken(
-        clerkUser.id,
-        clerkUser.username ||
-          clerkUser.primaryEmailAddress?.emailAddress ||
-          "Unknown"
-      );
     };
 
     init().catch((err) => {
       console.error(err);
       setError("Could not connect to Shear. Please refresh the page.");
     });
-  }, [clerkUser, registerUser]);
+    // Only re-run when the person changes or gets a username, not on every
+    // Clerk update (editing the profile syncs on its own).
+  }, [userId, hasUsername]);
 
   if (!isLoaded) {
     return <FullScreenLoader />;
@@ -86,6 +69,11 @@ export default function Home() {
 
   if (!isSignedIn) {
     return <Welcome />;
+  }
+
+  // Accounts made before usernames were required need to pick one first
+  if (!hasUsername) {
+    return <ChooseUsername />;
   }
 
   if (error) {
@@ -97,6 +85,22 @@ export default function Home() {
   }
 
   return <MyChat {...homeState} />;
+}
+
+function ChooseUsername() {
+  return (
+    <main className="flex h-full items-center justify-center overflow-y-auto bg-shear-rail px-6 py-10">
+      <div className="w-full max-w-md rounded-xl bg-shear-main p-8 shadow-2xl">
+        <h1 className="text-center text-2xl font-bold text-shear-strong">Choose your username</h1>
+        <p className="mt-2 mb-6 text-center text-sm text-shear-muted">
+          This is how your friends find and @mention you on Shear. You can change it
+          later.
+        </p>
+        {/* Saving updates the Clerk user, which shows the app automatically */}
+        <ProfileForm submitLabel="Continue" onSaved={() => {}} />
+      </div>
+    </main>
+  );
 }
 
 function Welcome() {

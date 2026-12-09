@@ -3,6 +3,11 @@
 import 'stream-chat';
 
 declare module 'stream-chat' {
+    interface CustomUserData {
+        /** Unique @username from Clerk. `name` is the display name. */
+        username?: string;
+    }
+
     interface CustomChannelData {
         name?: string;
         image?: string;
