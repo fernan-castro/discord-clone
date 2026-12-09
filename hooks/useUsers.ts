@@ -18,7 +18,8 @@ export function useUsers(): UserObject[] {
                         .filter((user) => user.role !== 'admin')
                         .map((user) => ({
                             id: user.id,
-                            name: user.name ?? user.id,
+                            name: user.name ?? user.username ?? user.id,
+                            username: user.username,
                             image: user.image as string | undefined,
                             online: user.online,
                             lastOnline: user.last_active,

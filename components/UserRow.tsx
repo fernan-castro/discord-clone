@@ -23,6 +23,9 @@ export default function UserRow({
             </div>
             <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium text-shear-text">{user.name}</span>
+                {user.username && (
+                    <span className="block truncate text-xs text-shear-muted">@{user.username}</span>
+                )}
                 <span className="block text-xs text-shear-faint">
                     {user.online
                         ? "Online"

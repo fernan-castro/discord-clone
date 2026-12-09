@@ -54,8 +54,11 @@ export default function CustomMessage(): JSX.Element | null {
             <div className="min-w-0 flex-1">
                 {showHeader && (
                     <div className="flex items-baseline gap-2">
-                        <span className="font-medium text-shear-strong">
-                            {message.user?.name || message.user?.id}
+                        <span
+                            className="font-medium text-shear-strong"
+                            title={message.user?.username ? `@${message.user.username}` : undefined}
+                        >
+                            {message.user?.name || message.user?.username || message.user?.id}
                         </span>
                         {createdAt && (
                             <span className="text-xs text-shear-faint">{formatDate(createdAt)}</span>
