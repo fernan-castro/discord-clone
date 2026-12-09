@@ -1,6 +1,6 @@
 import { JSX, useState } from 'react';
-import { useUser } from '@clerk/nextjs';
-import { isClerkAPIResponseError } from '@clerk/nextjs/errors';
+import { useReverification, useUser } from '@clerk/nextjs';
+import { isClerkAPIResponseError, isReverificationCancelledError } from '@clerk/nextjs/errors';
 import { DISPLAY_NAME_MAX_LENGTH, chosenDisplayName } from '@/models/profile';
 
 /**
@@ -26,6 +26,12 @@ export default function ProfileForm({
     const [error, setError] = useState<string>();
     const [saving, setSaving] = useState(false);
 
+    // Clerk treats changing your username as a sensitive action. If you
+    // signed in a while ago, it asks you to confirm it's you (password or
+    // email code) in a popup, then retries the save on its own.
+    type UpdateParams = Parameters<NonNullable<typeof user>['update']>[0];
+    const updateUser = useReverification((params: UpdateParams) => user!.update(params));
+
     if (!user) return null;
 
     const cleanUsername = username.trim().toLowerCase();
@@ -36,7 +42,7 @@ export default function ProfileForm({
         setSaving(true);
         setError(undefined);
         try {
-            await user.update({
+            await updateUser({
                 // Only send the username when it changed, so Clerk doesn't
                 // complain that "your own" username is taken.
                 ...(cleanUsername !== user.username ? { username: cleanUsername } : {}),
@@ -48,7 +54,9 @@ export default function ProfileForm({
             await onSaved();
         } catch (err) {
             setError(
-                isClerkAPIResponseError(err)
+                isReverificationCancelledError(err)
+                    ? 'You need to confirm it\'s you to save these changes.'
+                    : isClerkAPIResponseError(err)
                     ? err.errors[0]?.longMessage || err.errors[0]?.message
                     : 'Something went wrong. Please try again.'
             );
