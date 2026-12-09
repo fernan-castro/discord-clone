@@ -1,11 +1,12 @@
 'use client';
 
 import { createContext, useCallback, useContext, useState } from 'react';
-import { StreamChat } from 'stream-chat';
+import { Channel, ChannelFilters, StreamChat } from 'stream-chat';
 import { v4 as uuidv4 } from 'uuid';
 
 type DiscordState = {
     server?: DiscordServer;
+    channelsByCategories: Map<string, Array<Channel>>;
     changeServer: (server: DiscordServer | undefined, client: StreamChat) => void;
     createServer: (
         client: StreamChat,
@@ -13,12 +14,20 @@ type DiscordState = {
         imageUrl: string,
         userIds: string[]
     ) => void;
+    createChannel: (
+        client: StreamChat,
+        name: string,
+        category: string,
+        userIds: string[]
+    ) => void;
 };
 
 const initialValue: DiscordState = {
     server: undefined,
+    channelsByCategories: new Map(),
     changeServer: () => {},
     createServer: () => {},
+    createChannel: () => {},
 };
 
 const DiscordContext = createContext<DiscordState>(initialValue);
@@ -32,8 +41,40 @@ export const DiscordContextProvider: any = ({
 
     const changeServer = useCallback(
         async (server: DiscordServer | undefined, client: StreamChat) => {
+            let filters: ChannelFilters = {
+                type: 'messaging',
+                members: { $in: [client.userID as string]},
+            };
+            if (!server) {
+                filters.member_count = 2; //2 ppl for direct messaging
+            }
+
+            const channels = await client.queryChannels(filters);
+            const channelsByCategories = new Map<string, Array<Channel>>();
+            if (server) {
+                const categories = new Set(channels.filter((channel) => {
+                    return channel.data?.data?.server === server.name;
+                }).map((channel) => {
+                    return channel.data?.data?.category;
+                })
+            );
+
+                for (const category of Array.from(categories)) {
+                    channelsByCategories.set(
+                        category,
+                        channels.filter((channel) => {
+                            return (
+                                channel.data?.data?.server === server.name && 
+                                channel.data?.data?.category === category
+                            );
+                        })
+                    );
+                }
+            } else {
+                channelsByCategories.set('Direct Messages', channels);
+            }
             setMyState((myState) => {
-                return {...myState, server};
+                return {...myState, server, channelsByCategories};
             });
         }, [setMyState]
     );
@@ -68,10 +109,42 @@ export const DiscordContextProvider: any = ({
         }, []
     );
 
+    const createChannel = useCallback (
+        async (
+            client: StreamChat,
+            name: string,
+            category: string,
+            userIds: string[]
+        ) => {
+            if (client.userID) {
+
+                const channelData = {
+                    name: name,
+                    members: userIds,
+                    data: {
+                        image: myState.server?.image,
+                        serverId: myState.server?.id,
+                        server: myState.server?.name,
+                        category: category,
+                    },
+                }
+                const channel = client.channel('messaging', uuidv4(), channelData);
+                try {
+                    const response = await channel.create();
+                } catch (err) {
+                    console.log(err);
+                }
+            }
+        },
+        [myState.server]
+    );
+
     const store: DiscordState = {
         server: myState.server,
+        channelsByCategories: myState.channelsByCategories,
         changeServer: changeServer,
         createServer: createServer,
+        createChannel: createChannel,
     };
 
     return (
