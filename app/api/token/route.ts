@@ -1,31 +1,27 @@
+import { auth } from "@clerk/nextjs/server";
 import { StreamChat } from "stream-chat";
 
-export async function POST(request: Request) {
-    const apiKey = process.env.STREAM_API_KEY;
-
-    if (!apiKey) {
-        return Response.error();
-    }
-
-    const serverClient = StreamChat.getInstance(
-        apiKey,
-        process.env.STREAM_API_SECRET
-    );
-
-    const body = await request.json();
-    console.log('[/api/token] Body: ', body);
-
-    const userId = body?.userId;
-
+/**
+ * Gives the signed-in user a Stream token (works for chat and video).
+ *
+ * The user id comes from Clerk's session on the server, never from the
+ * request body, so nobody can ask for a token for someone else.
+ */
+export async function POST() {
+    const { userId } = await auth();
     if (!userId) {
-        return Response.error();
+        return Response.json({ error: "Not signed in" }, { status: 401 });
     }
 
+    const apiKey = process.env.STREAM_API_KEY;
+    const apiSecret = process.env.STREAM_API_SECRET;
+    if (!apiKey || !apiSecret) {
+        console.error("[/api/token] STREAM_API_KEY or STREAM_API_SECRET is not set");
+        return Response.json({ error: "Server is not configured" }, { status: 500 });
+    }
+
+    const serverClient = StreamChat.getInstance(apiKey, apiSecret);
     const token = serverClient.createToken(userId);
 
-    const response = {
-        userId: userId,
-        token: token,
-    };
-    return Response.json(response);
+    return Response.json({ userId, token });
 }
