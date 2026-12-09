@@ -18,30 +18,25 @@ export default function Home() {
   const [homeState, setHomeState] = useState<HomeState | undefined>();
   const [error, setError] = useState<string | undefined>();
 
+  // The server works out who you are from your Clerk session,
+  // so these requests don't send a user id.
   const registerUser = useCallback(async () => {
-    const userId = clerkUser?.id;
-    const mail = clerkUser?.primaryEmailAddress?.emailAddress;
-
-    if (userId && mail) {
-      const response = await fetch("/api/register-user", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: userId, email: mail }),
-      });
-      return await response.json();
+    const response = await fetch("/api/register-user", { method: "POST" });
+    if (!response.ok) {
+      throw new Error(`Registering with Stream failed (${response.status})`);
     }
-  }, [clerkUser]);
+    return await response.json();
+  }, []);
 
   useEffect(() => {
     // 1. Wait for Clerk to load a signed-in user
     if (!clerkUser) return;
 
     const getUserToken = async (userId: string, userName: string) => {
-      const response = await fetch("/api/token", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: userId }),
-      });
+      const response = await fetch("/api/token", { method: "POST" });
+      if (!response.ok) {
+        throw new Error(`Getting a Stream token failed (${response.status})`);
+      }
       const responseBody = await response.json();
       const token = responseBody.token;
 
