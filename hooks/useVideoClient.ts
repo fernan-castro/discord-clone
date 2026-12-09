@@ -20,12 +20,22 @@ export const useVideoClient = ({
     const [videoClient, setVideoClient] = useState<StreamVideoClient>();
 
     useEffect(() => {
-        const client = new StreamVideoClient({ apiKey, user, token });
-        setVideoClient(client);
+        const client = new StreamVideoClient(apiKey);
+        let interrupted = false;
+
+        const connection = client
+            .connectUser(user, token)
+            .then(() => {
+                if (!interrupted) setVideoClient(client);
+            })
+            .catch((err) => console.error('[useVideoClient]', err));
 
         return () => {
-            client.disconnectUser().catch((err) => console.error(err));
+            interrupted = true;
             setVideoClient(undefined);
+            connection
+                .then(() => client.disconnectUser())
+                .catch((err) => console.error(err));
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [apiKey, user.id, token]);
