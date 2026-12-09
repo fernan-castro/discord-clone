@@ -1,52 +1,51 @@
 import { JSX, useState } from "react";
-import { Channel } from "stream-chat";
 import { ChevronDown, Plus } from "../icons";
 import Link from "next/link";
-import CustomChannelPreview from "./CustomChannelPreview";
 
 type CategoryItemProps = {
     category: string;
-    channels: Channel[];
-    serverName: string;
+    /** Link that opens the "create channel" dialog. No link = no + button. */
+    createHref?: string;
+    children: React.ReactNode;
 };
 
 export default function CategoryItem({
     category,
-    serverName,
-    channels,
+    createHref,
+    children,
 }: CategoryItemProps): JSX.Element {
     const [isOpen, setIsOpen] = useState(true);
+
     return (
-        <div className="mb-5">
-            <div className="flex items-center text-gray-500 p-2">
-                <button className="flex w-full items-center justify-start"
-                onClick={() => setIsOpen((currentValue) => !currentValue)}>
-                    <div className={`${
-                        isOpen ? '' : '-rotate-90'
-                    } transition-all ease-in-out duration-200`}>
-                        <ChevronDown />
-                    </div>
-                    <span className="inline-block uppercase text-sm font-bold px-2">
+        <div className="mb-4">
+            <div className="group flex items-center pr-2 pl-0.5 text-shear-faint">
+                <button
+                    type="button"
+                    className="flex min-w-0 flex-1 items-center gap-0.5 py-1.5 text-left transition-colors hover:text-shear-text"
+                    onClick={() => setIsOpen((currentValue) => !currentValue)}
+                    aria-expanded={isOpen}
+                >
+                    <ChevronDown
+                        className={`h-3 w-3 shrink-0 transition-transform duration-200 ${
+                            isOpen ? "" : "-rotate-90"
+                        }`}
+                    />
+                    <span className="truncate text-xs font-semibold tracking-wide uppercase">
                         {category}
                     </span>
                 </button>
-                <Link className="inline-block create-button" href={`/?createChannel=true&serverName=${serverName}=${category}`}>
-                    <Plus />
-                </Link>
+                {createHref && (
+                    <Link
+                        className="rounded p-0.5 transition-colors hover:text-shear-text"
+                        href={createHref}
+                        title="Create channel"
+                        aria-label={`Create channel in ${category}`}
+                    >
+                        <Plus className="h-4 w-4" />
+                    </Link>
+                )}
             </div>
-            {isOpen && (
-                <div>
-                    {channels.map((channel) => {
-                        return (
-                            <CustomChannelPreview 
-                            key={channel.id}
-                            channel={channel}
-                            className="w-full"
-                            />
-                        )
-                    })}
-                </div>
-            )}
+            {isOpen && <div className="space-y-0.5">{children}</div>}
         </div>
-    )
+    );
 }

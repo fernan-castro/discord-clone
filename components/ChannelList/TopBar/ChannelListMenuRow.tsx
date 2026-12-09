@@ -9,19 +9,23 @@ export default function ChannelListMenuRow({
     red = false,
     reverseOrder = false,
 }: ListRowElement): JSX.Element {
+    const colors = red
+        ? "text-shear-red hover:bg-shear-red hover:text-white"
+        : purple
+          ? "text-[#949cf7] hover:bg-shear-accent hover:text-white"
+          : "text-shear-muted hover:bg-shear-accent hover:text-white";
+
     return (
         <>
-        <p className={`flex ${
-            reverseOrder ? "flex-row-reverse" : ""
-        } justify-between items-center p-2 cursor-pointer text-gray-500 ${
-            purple ? "hover:bg-[#4752c4]" : ""
-        } ${red ? "text-red-500" : ""} rounded-md hover:bg-[#4752c4] ${
-            red ? "hover:bg-red-500" : ""
-        } hover:text-white transition-colors ease-in-out duration-200`}>
-            <span className="text-sm font-medium">{name}</span>
-            {icon}
-        </p>
-        {bottomBorder && <div className="my-1 mx-2 h-px bg-gray-300"/>}
+            <span
+                className={`flex ${
+                    reverseOrder ? "flex-row-reverse" : ""
+                } items-center justify-between rounded-sm px-2 py-1.5 text-left transition-colors duration-100 ${colors}`}
+            >
+                <span className="text-sm font-medium">{name}</span>
+                <span className="h-[18px] w-[18px]">{icon}</span>
+            </span>
+            {bottomBorder && <span className="mx-1 my-1 block h-px bg-shear-border/60" />}
         </>
-    )
+    );
 }
