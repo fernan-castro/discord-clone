@@ -21,6 +21,9 @@ import EmptyChannel from './MessageList/EmptyChannel';
 import MyCall from './MyCall/MyCall';
 import FullScreenLoader from './FullScreenLoader';
 import { VoiceContextProvider, useVoiceContext } from '@/contexts/voiceContext';
+import { FriendsContextProvider, useFriendsContext } from '@/contexts/friendsContext';
+import { useDiscordContext } from '@/contexts/discordContext';
+import FriendsPage from './Friends/FriendsPage';
 
 export default function MyChat({
     apiKey,
@@ -57,6 +60,7 @@ export default function MyChat({
         <Chat client={chatClient} theme="str-chat__theme-dark">
             <StreamVideo client={videoClient}>
                 <VoiceContextProvider>
+                    <FriendsContextProvider>
                     <section className="layout">
                         {/* 1. Servers */}
                         <ServerList />
@@ -67,6 +71,7 @@ export default function MyChat({
                         {/* 3. Main area: a text channel or a voice call */}
                         <MainArea />
                     </section>
+                    </FriendsContextProvider>
                 </VoiceContextProvider>
             </StreamVideo>
         </Chat>
@@ -75,12 +80,16 @@ export default function MyChat({
 
 function MainArea(): JSX.Element {
     const { showCall } = useVoiceContext();
+    const { friendsOpen } = useFriendsContext();
+    const { server } = useDiscordContext();
+    // The Friends page is the Direct Messages home screen
+    const showFriends = !showCall && friendsOpen && !server;
 
     return (
         <main className="relative min-w-0 bg-shear-main">
-            {/* The chat stays mounted underneath the call so it keeps its
-                scroll position when you switch back. */}
-            <div className={showCall ? 'hidden' : 'h-full'}>
+            {/* The chat stays mounted underneath the call / friends page so
+                it keeps its scroll position when you switch back. */}
+            <div className={showCall || showFriends ? 'hidden' : 'h-full'}>
                 <Channel
                     DateSeparator={CustomDateSeparator}
                     Message={CustomMessage}
@@ -95,6 +104,7 @@ function MainArea(): JSX.Element {
                 </Channel>
             </div>
             {showCall && <MyCall />}
+            {showFriends && <FriendsPage />}
         </main>
     );
 }

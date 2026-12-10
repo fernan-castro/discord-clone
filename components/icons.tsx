@@ -300,6 +300,28 @@ export function Users({ className = "h-5 w-5" }: IconProps): JSX.Element {
     );
 }
 
+export function Check({ className = "h-5 w-5" }: IconProps): JSX.Element {
+    return (
+        <Icon
+            className={className}
+            paths={[
+            "m4.5 12.75 6 6 9-13.5",
+            ]}
+        />
+    );
+}
+
+export function UserMinus({ className = "h-5 w-5" }: IconProps): JSX.Element {
+    return (
+        <Icon
+            className={className}
+            paths={[
+            "M22 10.5h-6m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM4 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 10.374 21c-2.331 0-4.512-.645-6.374-1.766Z",
+            ]}
+        />
+    );
+}
+
 /** Shear's logo: a pair of shears. */
 export function ShearLogo({ className = "h-6 w-6" }: IconProps): JSX.Element {
     return (
