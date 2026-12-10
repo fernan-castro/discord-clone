@@ -479,3 +479,14 @@ body {
   @apply gap-2 rounded-xl px-3 py-2;
   background: var(--color-shear-panel);
 }
+
+/* ------------------------------------------------------------------ */
+/*  Settings > Account & Security (Clerk's <UserProfile />)            */
+/* ------------------------------------------------------------------ */
+/* Name / picture and username live in My Profile; deleting the account
+   is hidden for now (it would leave chat data behind). */
+.shear-account .cl-profileSection__profile,
+.shear-account .cl-profileSection__username,
+.shear-account .cl-profileSection__danger {
+  display: none;
+}

@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Call, CallingState, useStreamVideoClient } from '@stream-io/video-react-sdk';
+import { microphoneConstraints } from '@/lib/devicePreferences';
 
 type VoiceState = {
     /** The call you are connected to (or connecting to). */
@@ -72,6 +73,9 @@ export function VoiceContextProvider({ children }: { children: React.ReactNode }
             // Like Discord: join with the camera off. It can be turned on
             // from the call controls.
             await newCall.camera.disable();
+            // Noise suppression / echo cancellation from Settings > Voice & Video.
+            // (Your chosen mic, camera and speakers are applied by Stream itself.)
+            newCall.microphone.setDefaultConstraints(microphoneConstraints());
             if (micMutedRef.current || deafenedRef.current) {
                 await newCall.microphone.disable();
             }
