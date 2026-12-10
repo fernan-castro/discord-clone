@@ -8,11 +8,13 @@ voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 
 ## Testers:
 - jabel
+- dannand
+- yandy
 
 ## TODO — before production
 
 ### Accounts & keys
-- [ ] Clerk: usernames on + required, sign-in with username on (same as dev)
+- [x] Clerk: usernames on + required, sign-in with username on (same as dev)
 - [ ] Clerk: set sign-up to **Restricted / invite-only** so only invited friends can join
 - [ ] Create a **separate Stream app for production** (keep the current one for dev/testing)
 - [ ] Stream (prod app): make sure **Video is enabled**
@@ -20,11 +22,10 @@ voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 - [ ] Stream (prod app): check channel and call permissions (who can create channels, join calls)
 
 ### Servers and channels
-- [ ] Add friends system
+- [x] Add friends system
 - [ ] Changing how to add icon when creating server (it takes url i want it to take an image)
 - [ ] Implement the buttons on the server top bar area(the one that has server boost, invite people, server settings, etc)
 - [ ] A member list on the right side with online and offline sections.
-
 - [ ] A real "server" object. Right now a server is just channels sharing a name, so renaming or deleting one is hard, and two servers with the same name get mixed up. Consider storing servers somewhere (for example a Stream channel per server, or a small database).
 - [ ] Invite links, so people can join a server without being picked one by one.
 - [ ] New members should get access to all of the server's channels. Right now each channel has its own member list.
@@ -33,9 +34,9 @@ voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 - [ ] A member list on the right side with online and offline sections.
 
 ### Messages
-- [ ] Start a DM with someone. There's no button for it yet.
+- [x] Start a DM with someone. There's no button for it yet.
 - [ ] Edit messages and show "(edited)".
-- [ ] Upload files and images. Stream supports this; it needs styling in your message box.
+- [x] Upload files and images.
 - [ ] An emoji picker and GIFs.
 - [x] Typing indicator ("Sam is typing…").
 - [ ] Reply/quote a message, and pin messages.
