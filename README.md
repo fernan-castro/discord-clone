@@ -6,31 +6,69 @@ voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 
 ---
 
+## Testers:
+- jabel
+
 ## TODO — before production
 
 ### Accounts & keys
-- [ ] Create a **Clerk production instance** (needs a domain I own; `*.vercel.app` doesn't work)
-- [ ] Set up **Google sign-in for production** in Clerk (production needs my own Google OAuth client ID/secret)
 - [ ] Clerk: usernames on + required, sign-in with username on (same as dev)
 - [ ] Clerk: set sign-up to **Restricted / invite-only** so only invited friends can join
 - [ ] Create a **separate Stream app for production** (keep the current one for dev/testing)
 - [ ] Stream (prod app): make sure **Video is enabled**
 - [ ] Stream (prod app): check "Disable Auth Checks" is **OFF**
 - [ ] Stream (prod app): check channel and call permissions (who can create channels, join calls)
-- [ ] Check free-tier limits: Stream (users, call minutes, storage), Clerk (monthly users), Vercel Hobby
 
-### TODO (frontend)
+### Servers and channels
+- [ ] Add friends system
+- [ ] Changing how to add icon when creating server (it takes url i want it to take an image)
+- [ ] Implement the buttons on the server top bar area(the one that has server boost, invite people, server settings, etc)
+- [ ] A member list on the right side with online and offline sections.
+
+- [ ] A real "server" object. Right now a server is just channels sharing a name, so renaming or deleting one is hard, and two servers with the same name get mixed up. Consider storing servers somewhere (for example a Stream channel per server, or a small database).
+- [ ] Invite links, so people can join a server without being picked one by one.
+- [ ] New members should get access to all of the server's channels. Right now each channel has its own member list.
+- [ ] Rename and delete channels, and reorder them by dragging.
+- [ ] Unread and @mention badges on server icons.
+- [ ] A member list on the right side with online and offline sections.
+
+### Messages
+- [ ] Start a DM with someone. There's no button for it yet.
+- [ ] Edit messages and show "(edited)".
+- [ ] Upload files and images. Stream supports this; it needs styling in your message box.
+- [ ] An emoji picker and GIFs.
+- [x] Typing indicator ("Sam is typing…").
+- [ ] Reply/quote a message, and pin messages.
+- [ ] Search messages.
+
+### Sound
+- [ ] Join and leave sounds
+- [ ] Sound when someone else enters or leaves
+- [ ] Mute, unmute, deafen and undeafen sounds.
+- [ ] A new-message sound when the message is in a channel you're not looking at, or the tab isn't focused.
+- [ ] A ringtone for incoming DM calls (once DM calls exist).
+- [ ] A sound settings section: master volume and an on/off switch for each sound.
+
+### Profile and settings
+- [ ] Make the gear button in the user panel open a settings page.
+- [x] Usernames and display names instead of emails.
+- [ ] Upload a profile picture.
+- [ ] Status: online, idle, do not disturb, invisible, and a custom status.
+
+### Frontend
 - [ ] home/welcome page
 - [x] sign in buttons
 - [ ] general app page
+- [ ] Customizable app enter (like putting your own song snippet or gif or something)
+- [ ] Responsive layout for mobile
 
-### TODO (backend)
+### Backend
 - [x] usernames and show them instead of emails
 - [x] text channels
 - [x] voice and video channels
 - [ ] finish servers buttons (settings, etc.)
 - [x] check limits on storage, connections, users, etc.
-
+- [ ] Autorefresh or autoupdate
 
 ### Hosting (Vercel)
 - [ ] Import the GitHub repo into Vercel
