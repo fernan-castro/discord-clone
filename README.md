@@ -32,6 +32,7 @@ voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 - [ ] Rename and delete channels, and reorder them by dragging.
 - [ ] Unread and @mention badges on server icons.
 - [ ] A member list on the right side with online and offline sections.
+- [ ] Let friend control your computer (?)
 
 ### Messages
 - [x] Start a DM with someone. There's no button for it yet.
