@@ -182,6 +182,17 @@ body {
     content: '';
   }
 
+  /* Same dot on the darker chat background */
+  .online-icon--main::after {
+    border-color: var(--color-shear-main);
+  }
+
+  .online-icon--sidebar::after {
+    @apply h-3 w-3;
+    border-width: 2px;
+    border-color: var(--color-shear-sidebar);
+  }
+
   /* Red diagonal line through an icon = turned off (mic muted, deafened) */
   .muted-mic,
   .inactive-icon {

@@ -1,5 +1,7 @@
 import { JSX } from "react";
 import { useDiscordContext } from "@/contexts/discordContext";
+import { useFriendsContext } from "@/contexts/friendsContext";
+import { Users } from "@/components/icons";
 import { useVoiceChannels } from "@/hooks/useVoiceChannels";
 import ChannelListTopBar from "./TopBar/ChannelListTopBar";
 import CategoryItem from "./CategoryItems";
@@ -12,12 +14,31 @@ export function CustomChannelList(): JSX.Element {
     const { server, channelsByCategories } = useDiscordContext();
     const voiceChannels = useVoiceChannels(server?.name);
     const serverName = server?.name || "Direct Messages";
+    const { friendsOpen, setFriendsOpen, incoming } = useFriendsContext();
 
     return (
         <div className="flex h-full w-full flex-col bg-shear-sidebar">
             <ChannelListTopBar serverName={serverName} isServer={!!server} />
 
             <div className="min-h-0 flex-1 overflow-y-auto pt-3 pb-2">
+                {/* Direct Messages home: a "Friends" entry above the DMs */}
+                {!server && (
+                    <div className="mx-2 mb-3">
+                        <button
+                            type="button"
+                            className={`channel-row py-2.5 ${friendsOpen ? "channel-row--active" : ""}`}
+                            onClick={() => setFriendsOpen(true)}
+                        >
+                            <Users className="h-6 w-6 shrink-0" />
+                            <span className="flex-1 truncate">Friends</span>
+                            {incoming.length > 0 && (
+                                <span className="rounded-full bg-shear-red px-1.5 text-xs font-bold text-white">
+                                    {incoming.length}
+                                </span>
+                            )}
+                        </button>
+                    </div>
+                )}
                 {Array.from(channelsByCategories.keys()).map((category, index) => (
                     <CategoryItem
                         key={`${category}-${index}`}

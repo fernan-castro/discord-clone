@@ -5,6 +5,7 @@ import { useChatContext } from "stream-chat-react";
 import { Channel } from "stream-chat";
 import { useDiscordContext } from "@/contexts/discordContext";
 import { useVoiceContext } from "@/contexts/voiceContext";
+import { useFriendsContext } from "@/contexts/friendsContext";
 import { Plus, ShearLogo } from "@/components/icons";
 import { useRailTooltip } from "./RailTooltip";
 
@@ -12,6 +13,7 @@ export default function ServerList(): JSX.Element {
     const { client } = useChatContext();
     const { server: activeServer, changeServer, refreshKey } = useDiscordContext();
     const { serverName: voiceServerName } = useVoiceContext();
+    const { incoming, setFriendsOpen } = useFriendsContext();
     const [serverList, setServerList] = useState<DiscordServer[]>([]);
     const [initialized, setInitialized] = useState(false);
 
@@ -60,7 +62,10 @@ export default function ServerList(): JSX.Element {
             <RailItem
                 label="Direct Messages"
                 active={activeServer === undefined}
-                onClick={() => changeServer(undefined, client)}
+                onClick={() => {
+                    changeServer(undefined, client);
+                    setFriendsOpen(true);
+                }}
             >
                 <span
                     className={`rounded-icon flex h-12 w-12 items-center justify-center transition-colors ${
@@ -71,6 +76,15 @@ export default function ServerList(): JSX.Element {
                 >
                     <ShearLogo className="h-7 w-7" />
                 </span>
+                {/* Red badge: friend requests waiting for you */}
+                {incoming.length > 0 && (
+                    <span
+                        className="absolute right-2.5 -bottom-0.5 flex h-5 min-w-5 items-center justify-center rounded-full border-[3px] border-shear-rail bg-shear-red px-1 text-[11px] font-bold text-white"
+                        title={`${incoming.length} friend request${incoming.length === 1 ? '' : 's'}`}
+                    >
+                        {incoming.length}
+                    </span>
+                )}
             </RailItem>
 
             <div className="mx-auto h-0.5 w-8 shrink-0 rounded-full bg-shear-active" />

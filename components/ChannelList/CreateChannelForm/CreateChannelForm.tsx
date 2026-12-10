@@ -2,7 +2,7 @@ import { CloseIcon, Hash, Speaker } from "@/components/icons";
 import UserRow from "@/components/UserRow";
 import { useDiscordContext } from "@/contexts/discordContext";
 import { UserObject } from "@/models/UserObject";
-import { useUsers } from "@/hooks/useUsers";
+import { useFriendUsers } from "@/contexts/friendsContext";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { JSX, useEffect, useRef, useState } from "react";
@@ -29,7 +29,7 @@ export default function CreateChannelForm(): JSX.Element {
     const { client } = useChatContext();
     const videoClient = useStreamVideoClient();
     const { server, createChannel, createCall } = useDiscordContext();
-    const users = useUsers().filter((user) => user.id !== client.userID);
+    const users = useFriendUsers();
 
     const [formData, setFormData] = useState<FormState>({
         channelType: typeParam,
@@ -159,7 +159,7 @@ export default function CreateChannelForm(): JSX.Element {
                             />
                         ))}
                         {users.length === 0 && (
-                            <p className="py-2 text-sm text-shear-faint">No other users yet.</p>
+                            <p className="py-2 text-sm text-shear-faint">No friends yet. Add some from the Friends page (click the Shear logo, top left).</p>
                         )}
                     </div>
                 </div>
