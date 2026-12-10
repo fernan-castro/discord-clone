@@ -7,13 +7,13 @@ import { useVoiceContext } from "@/contexts/voiceContext";
 import Avatar from "@/components/Avatar";
 import ChannelListMenuRow from "../TopBar/ChannelListMenuRow";
 import VoiceStatusPanel from "./VoiceStatusPanel";
-import EditProfileDialog from "@/components/Profile/EditProfileDialog";
+import SettingsPage, { SettingsSection } from "@/components/Settings/SettingsPage";
 
 export default function ChannelListBottomBar(): JSX.Element {
     const { client } = useChatContext();
     const { call } = useVoiceContext();
     const [menuOpen, setMenuOpen] = useState(false);
-    const [profileOpen, setProfileOpen] = useState(false);
+    const [settingsOpen, setSettingsOpen] = useState<SettingsSection | null>(null);
     const menuRef = useRef<HTMLDivElement>(null);
     const { signOut } = useClerk();
 
@@ -82,9 +82,9 @@ export default function ChannelListBottomBar(): JSX.Element {
                 <button
                     type="button"
                     className="icon-btn"
-                    title="Edit profile"
-                    aria-label="Edit profile"
-                    onClick={() => setProfileOpen(true)}
+                    title="User settings"
+                    aria-label="User settings"
+                    onClick={() => setSettingsOpen("profile")}
                 >
                     <Settings className="h-5 w-5" />
                 </button>
@@ -114,7 +114,7 @@ export default function ChannelListBottomBar(): JSX.Element {
                             className="block w-full"
                             onClick={() => {
                                 setMenuOpen(false);
-                                setProfileOpen(true);
+                                setSettingsOpen("profile");
                             }}
                         >
                             <ChannelListMenuRow
@@ -134,7 +134,9 @@ export default function ChannelListBottomBar(): JSX.Element {
                 )}
             </div>
 
-            <EditProfileDialog open={profileOpen} onClose={() => setProfileOpen(false)} />
+            {settingsOpen && (
+                <SettingsPage initialSection={settingsOpen} onClose={() => setSettingsOpen(null)} />
+            )}
         </div>
     );
 }
