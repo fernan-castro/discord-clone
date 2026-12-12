@@ -1,6 +1,13 @@
 import { JSX, useState } from 'react';
 import {
-    CallControls,
+    Restricted,
+    OwnCapability,
+    SpeakingWhileMutedNotification,
+    ToggleAudioPublishingButton,
+    ToggleVideoPublishingButton,
+    ReactionsButton,
+    ScreenShareButton,
+    CancelCallButton,
     CallingState,
     PaginatedGridLayout,
     SpeakerLayout,
@@ -78,8 +85,27 @@ function CallView({
                 )}
             </div>
 
-            <div className="flex shrink-0 justify-center pb-4 pt-2">
+            {/*  i think this was for the buttons */}
+            {/* <div className="flex shrink-0 justify-center pb-4 pt-2">
                 <CallControls onLeave={onLeave} />
+            </div> */}
+            
+            <div className="str-video__call-controls flex shrink-0 justify-center pb-4 pt-2">
+                <Restricted requiredGrants={[OwnCapability.SEND_AUDIO]}>
+                    <SpeakingWhileMutedNotification>
+                        <ToggleAudioPublishingButton />
+                    </SpeakingWhileMutedNotification>
+                </Restricted>
+                <Restricted requiredGrants={[OwnCapability.SEND_VIDEO]}>
+                    <ToggleVideoPublishingButton />
+                </Restricted>
+                <Restricted requiredGrants={[OwnCapability.CREATE_REACTION]}>
+                    <ReactionsButton />
+                </Restricted>
+                <Restricted requiredGrants={[OwnCapability.SCREENSHARE]}>
+                    <ScreenShareButton />
+                </Restricted>
+                <CancelCallButton onLeave={onLeave} />
             </div>
         </StreamTheme>
     );

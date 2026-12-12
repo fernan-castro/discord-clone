@@ -1,8 +1,5 @@
 import { CloseIcon, Hash, Speaker } from "@/components/icons";
-import UserRow from "@/components/UserRow";
 import { useDiscordContext } from "@/contexts/discordContext";
-import { UserObject } from "@/models/UserObject";
-import { useFriendUsers } from "@/contexts/friendsContext";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { JSX, useEffect, useRef, useState } from "react";
@@ -15,7 +12,6 @@ type FormState = {
     channelType: ChannelType;
     channelName: string;
     category: string;
-    users: UserObject[];
 };
 
 export default function CreateChannelForm(): JSX.Element {
@@ -29,13 +25,11 @@ export default function CreateChannelForm(): JSX.Element {
     const { client } = useChatContext();
     const videoClient = useStreamVideoClient();
     const { server, createChannel, createCall } = useDiscordContext();
-    const users = useFriendUsers();
 
     const [formData, setFormData] = useState<FormState>({
         channelType: typeParam,
         channelName: "",
         category: categoryParam,
-        users: [],
     });
     const [submitting, setSubmitting] = useState(false);
 
@@ -54,7 +48,7 @@ export default function CreateChannelForm(): JSX.Element {
     if (openKey !== openedWith) {
         setOpenedWith(openKey);
         if (openKey) {
-            setFormData({ channelType: typeParam, channelName: "", category: categoryParam, users: [] });
+            setFormData({ channelType: typeParam, channelName: "", category: categoryParam });
         }
     }
 
@@ -146,23 +140,6 @@ export default function CreateChannelForm(): JSX.Element {
                         />
                     </div>
                 )}
-
-                <div className="flex flex-col gap-2">
-                    <h3 className="labelTitle">Add Members</h3>
-                    <div className="max-h-48 overflow-y-auto rounded-[3px] bg-shear-sidebar px-2 py-1">
-                        {users.map((user) => (
-                            <UserRow
-                                key={user.id}
-                                user={user}
-                                checked={formData.users.some((u) => u.id === user.id)}
-                                userChanged={userChanged}
-                            />
-                        ))}
-                        {users.length === 0 && (
-                            <p className="py-2 text-sm text-shear-faint">No friends yet. Add some from the Friends page (click the Shear logo, top left).</p>
-                        )}
-                    </div>
-                </div>
             </form>
 
             <div className="flex shrink-0 items-center justify-end gap-2 bg-shear-sidebar p-4">
@@ -187,15 +164,6 @@ export default function CreateChannelForm(): JSX.Element {
         return !formData.category.trim();
     }
 
-    function userChanged(user: UserObject, checked: boolean) {
-        setFormData({
-            ...formData,
-            users: checked
-                ? [...formData.users, user]
-                : formData.users.filter((thisUser) => thisUser.id !== user.id),
-        });
-    }
-
     function close() {
         router.replace("/");
     }
@@ -203,7 +171,7 @@ export default function CreateChannelForm(): JSX.Element {
     async function createClicked() {
         if (buttonDisabled()) return;
         setSubmitting(true);
-        const userIds = formData.users.map((user) => user.id);
+        const userIds: string[] = [];
         const name = formData.channelName.trim();
 
         if (isVoice && server && videoClient) {
