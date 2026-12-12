@@ -52,7 +52,7 @@ export default function CreateServerForm(): JSX.Element {
                 close();
             }}
         >
-            <div className="relative px-4 pt-6 text-center">
+            <div className="relative shrink-0 px-4 pt-6 text-center">
                 <Link
                     href="/"
                     aria-label="Close"
@@ -68,7 +68,7 @@ export default function CreateServerForm(): JSX.Element {
             </div>
 
             <form
-                className="flex flex-col gap-4 px-4 py-5"
+                className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5"
                 onSubmit={(event) => {
                     event.preventDefault();
                     createClicked();
@@ -142,7 +142,7 @@ export default function CreateServerForm(): JSX.Element {
                 </div>
             </form>
 
-            <div className="flex items-center justify-end gap-2 bg-shear-sidebar p-4">
+            <div className="flex shrink-0 items-center justify-end gap-2 bg-shear-sidebar p-4">
                 <Link href="/" className="btn-link">
                     Cancel
                 </Link>

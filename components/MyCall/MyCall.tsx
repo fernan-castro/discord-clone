@@ -66,7 +66,7 @@ function CallView({
                 </div>
             </header>
 
-            <div className="relative min-h-0 flex-1 p-2">
+            <div className="relative min-h-0 flex-1 overflow-hidden p-2 [container-type:size]">
                 {callingState === CallingState.JOINED ? (
                     layout === 'grid' ? (
                         <PaginatedGridLayout />

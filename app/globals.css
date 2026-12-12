@@ -218,6 +218,12 @@ body {
     color: var(--color-shear-text);
   }
 
+  dialog.shear-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2rem);
+  }
+
   dialog.shear-dialog::backdrop {
     background: rgb(0 0 0 / 0.7);
   }
@@ -478,6 +484,19 @@ body {
 .str-video.shear-call .str-video__call-controls {
   @apply gap-2 rounded-xl px-3 py-2;
   background: var(--color-shear-panel);
+}
+
+/* Video grid: never wider than the height allows, so all rows fit */
+.shear-call .str-video__paginated-grid-layout .str-video__paginated-grid-layout__group {
+  max-width: min(110vh, calc(133cqh - 2rem));
+}
+
+/* Initials circle shrinks with small tiles instead of overflowing */
+.shear-call .str-video__video-placeholder .str-video__video-placeholder__avatar,
+.shear-call .str-video__video-placeholder .str-video__video-placeholder__initials-fallback {
+  width: min(100px, 40%);
+  height: auto;
+  aspect-ratio: 1;
 }
 
 /* ------------------------------------------------------------------ */
