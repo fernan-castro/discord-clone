@@ -52,17 +52,19 @@ voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 - [ ] A sound settings section: master volume and an on/off switch for each sound.
 
 ### Profile and settings
-- [ ] Make the gear button in the user panel open a settings page.
+- [x] Make the gear button in the user panel open a settings page.
 - [x] Usernames and display names instead of emails.
 - [ ] Upload a profile picture.
 - [ ] Status: online, idle, do not disturb, invisible, and a custom status.
 
 ### Frontend
-- [ ] home/welcome page
+- [ ] home/welcome page (change layout, add buttons elsewhere like in the DMs/friends area, make it different from discord)
+- [ ] following prev. bullet point. Have maybe connect apps part, connected apps. Discord modifications down below
 - [x] sign in buttons
 - [ ] general app page
 - [ ] Customizable app enter (like putting your own song snippet or gif or something)
 - [ ] Responsive layout for mobile
+- [ ] Customize colors of app (outside of dark and light mode)
 
 ### Backend
 - [x] usernames and show them instead of emails
