@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { Channel, ChannelFilters, StreamChat } from 'stream-chat';
 import { StreamVideoClient } from '@stream-io/video-react-sdk';
 import { v4 as uuidv4 } from 'uuid';
@@ -8,6 +8,8 @@ import { v4 as uuidv4 } from 'uuid';
 type DiscordState = {
     server?: DiscordServer;
     channelsByCategories: Map<string, Array<Channel>>;
+    /** Everyone who is in the selected server (members of any of its channels). */
+    serverMemberIds: string[];
     /**
      * Goes up by one every time a server / channel / voice channel is created,
      * so components (server list, voice channel list) know to reload.
@@ -37,6 +39,7 @@ type DiscordState = {
 const initialValue: DiscordState = {
     server: undefined,
     channelsByCategories: new Map(),
+    serverMemberIds: [],
     refreshKey: 0,
     changeServer: () => {},
     createServer: async () => {},
@@ -70,6 +73,8 @@ export const DiscordContextProvider = ({
             const channels = await client.queryChannels(filters, [], {
                 watch: true,
                 state: true,
+                // Stream returns only 10 channels unless asked for more (30 is the maximum)
+                limit: 30,
             });
             const channelsByCategories = new Map<string, Array<Channel>>();
             if (server) {
@@ -205,9 +210,21 @@ export const DiscordContextProvider = ({
         []
     );
 
+    const serverMemberIds = useMemo(() => {
+        if (!server) return [];
+        const ids = new Set<string>();
+        for (const channels of channelsByCategories.values()) {
+            for (const channel of channels) {
+                for (const id of Object.keys(channel.state.members)) ids.add(id);
+            }
+        }
+        return Array.from(ids);
+    }, [server, channelsByCategories]);
+
     const store: DiscordState = {
         server,
         channelsByCategories,
+        serverMemberIds,
         refreshKey,
         changeServer,
         createServer,

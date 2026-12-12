@@ -9,6 +9,7 @@ import CustomChannelPreview from "./CustomChannelPreview";
 import VoiceChannelItem from "./VoiceChannelItem";
 import ChannelListBottomBar from "./BottomBar/ChannelListBottomBar";
 import CreateChannelForm from "./CreateChannelForm/CreateChannelForm";
+import InviteDialog from "./InviteDialog/InviteDialog";
 
 export function CustomChannelList(): JSX.Element {
     const { server, channelsByCategories } = useDiscordContext();
@@ -76,6 +77,7 @@ export function CustomChannelList(): JSX.Element {
             </div>
 
             <CreateChannelForm />
+            <InviteDialog />
 
             <ChannelListBottomBar />
         </div>

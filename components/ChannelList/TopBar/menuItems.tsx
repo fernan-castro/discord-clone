@@ -29,7 +29,13 @@ const icon = "h-[18px] w-[18px]";
 
 export const menuItems: ListRowElement[] = [
     { name: "Server Boost", icon: <ServerBoost className={icon} />, bottomBorder: true },
-    { name: "Invite People", icon: <InvitePeople className={icon} />, bottomBorder: false, purple: true },
+    {
+        name: "Invite People",
+        icon: <InvitePeople className={icon} />,
+        href: "/?invite=true",
+        bottomBorder: false,
+        purple: true,
+    },
     { name: "Server Settings", icon: <Settings className={icon} />, bottomBorder: false },
     {
         name: "Create Channel",
