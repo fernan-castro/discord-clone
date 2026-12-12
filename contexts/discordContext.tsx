@@ -73,6 +73,8 @@ export const DiscordContextProvider = ({
             const channels = await client.queryChannels(filters, [], {
                 watch: true,
                 state: true,
+                // Keep members' online / offline status up to date
+                presence: true,
                 // Stream returns only 10 channels unless asked for more (30 is the maximum)
                 limit: 30,
             });

@@ -2,11 +2,13 @@ import { JSX } from "react";
 import { useChannelStateContext, useChatContext } from "stream-chat-react";
 import { isDirectMessage, otherMemberOf } from "@/lib/channels";
 import Avatar from "@/components/Avatar";
+import { useMemberListContext } from "@/contexts/memberListContext";
 import { Hash, Users } from "@/components/icons";
 
 export default function CustomChannelHeader(): JSX.Element {
     const { channel } = useChannelStateContext();
     const { client } = useChatContext();
+    const { open: membersOpen, toggle: toggleMembers } = useMemberListContext();
     const isDM = isDirectMessage(channel);
     const other = otherMemberOf(channel, client);
     const name = isDM
@@ -26,10 +28,18 @@ export default function CustomChannelHeader(): JSX.Element {
                 <span className="truncate text-sm text-shear-muted">@{other.username}</span>
             )}
             {!isDM && memberCount > 0 && (
-                <span className="ml-auto flex items-center gap-1.5 text-sm text-shear-muted" title="Members">
+                <button
+                    type="button"
+                    onClick={toggleMembers}
+                    aria-pressed={membersOpen}
+                    title={membersOpen ? "Hide member list" : "Show member list"}
+                    className={`ml-auto flex items-center gap-1.5 rounded px-1.5 py-1 text-sm transition-colors ${
+                        membersOpen ? "text-shear-strong" : "text-shear-muted hover:text-shear-text"
+                    }`}
+                >
                     <Users className="h-5 w-5" />
                     {memberCount}
-                </span>
+                </button>
             )}
         </header>
     );

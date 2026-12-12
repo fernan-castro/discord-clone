@@ -24,6 +24,8 @@ import { VoiceContextProvider, useVoiceContext } from '@/contexts/voiceContext';
 import { FriendsContextProvider, useFriendsContext } from '@/contexts/friendsContext';
 import { useDiscordContext } from '@/contexts/discordContext';
 import FriendsPage from './Friends/FriendsPage';
+import MemberList from './MessageList/MemberList/MemberList';
+import { MemberListContextProvider } from '@/contexts/memberListContext';
 
 export default function MyChat({
     apiKey,
@@ -61,6 +63,7 @@ export default function MyChat({
             <StreamVideo client={videoClient}>
                 <VoiceContextProvider>
                     <FriendsContextProvider>
+                    <MemberListContextProvider>
                     <section className="layout">
                         {/* 1. Servers */}
                         <ServerList />
@@ -71,6 +74,7 @@ export default function MyChat({
                         {/* 3. Main area: a text channel or a voice call */}
                         <MainArea />
                     </section>
+                    </MemberListContextProvider>
                     </FriendsContextProvider>
                 </VoiceContextProvider>
             </StreamVideo>
@@ -100,6 +104,7 @@ function MainArea(): JSX.Element {
                         <MessageList />
                         <MessageInput maxRows={10} />
                     </Window>
+                    <MemberList />
                     <Thread />
                 </Channel>
             </div>
