@@ -66,11 +66,9 @@ export default function CreateServerForm(): JSX.Element {
             >
                 {/* Icon preview */}
                 <div className="flex justify-center">
-                    {(
-                        <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-dashed border-shear-muted text-2xl font-semibold text-shear-muted">
-                            {formData.serverName.trim().charAt(0).toUpperCase() || "?"}
-                        </div>
-                    )}
+                    <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-dashed border-shear-muted text-2xl font-semibold text-shear-muted">
+                        {formData.serverName.trim().charAt(0).toUpperCase() || "?"}
+                    </div>
                 </div>
 
                 <div className="flex flex-col gap-2">

@@ -24,7 +24,7 @@ export default function CreateChannelForm(): JSX.Element {
     const router = useRouter();
     const { client } = useChatContext();
     const videoClient = useStreamVideoClient();
-    const { server, createChannel, createCall } = useDiscordContext();
+    const { server, serverMemberIds, createChannel, createCall } = useDiscordContext();
 
     const [formData, setFormData] = useState<FormState>({
         channelType: typeParam,
@@ -171,7 +171,8 @@ export default function CreateChannelForm(): JSX.Element {
     async function createClicked() {
         if (buttonDisabled()) return;
         setSubmitting(true);
-        const userIds: string[] = [];
+        // Everyone already in the server gets the new channel too
+        const userIds = serverMemberIds;
         const name = formData.channelName.trim();
 
         if (isVoice && server && videoClient) {

@@ -85,27 +85,26 @@ function CallView({
                 )}
             </div>
 
-            {/*  i think this was for the buttons */}
-            {/* <div className="flex shrink-0 justify-center pb-4 pt-2">
-                <CallControls onLeave={onLeave} />
-            </div> */}
-            
-            <div className="str-video__call-controls flex shrink-0 justify-center pb-4 pt-2">
-                <Restricted requiredGrants={[OwnCapability.SEND_AUDIO]}>
-                    <SpeakingWhileMutedNotification>
-                        <ToggleAudioPublishingButton />
-                    </SpeakingWhileMutedNotification>
-                </Restricted>
-                <Restricted requiredGrants={[OwnCapability.SEND_VIDEO]}>
-                    <ToggleVideoPublishingButton />
-                </Restricted>
-                <Restricted requiredGrants={[OwnCapability.CREATE_REACTION]}>
-                    <ReactionsButton />
-                </Restricted>
-                <Restricted requiredGrants={[OwnCapability.SCREENSHARE]}>
-                    <ScreenShareButton />
-                </Restricted>
-                <CancelCallButton onLeave={onLeave} />
+            {/* Outer div: centers the bar. Inner div: the bar itself (styled in
+                globals.css). Same buttons as Stream's <CallControls />, minus recording. */}
+            <div className="flex shrink-0 justify-center pt-2 pb-4">
+                <div className="str-video__call-controls">
+                    <Restricted requiredGrants={[OwnCapability.SEND_AUDIO]}>
+                        <SpeakingWhileMutedNotification>
+                            <ToggleAudioPublishingButton />
+                        </SpeakingWhileMutedNotification>
+                    </Restricted>
+                    <Restricted requiredGrants={[OwnCapability.SEND_VIDEO]}>
+                        <ToggleVideoPublishingButton />
+                    </Restricted>
+                    <Restricted requiredGrants={[OwnCapability.CREATE_REACTION]}>
+                        <ReactionsButton />
+                    </Restricted>
+                    <Restricted requiredGrants={[OwnCapability.SCREENSHARE]}>
+                        <ScreenShareButton />
+                    </Restricted>
+                    <CancelCallButton onLeave={onLeave} />
+                </div>
             </div>
         </StreamTheme>
     );

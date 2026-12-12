@@ -1,6 +1,6 @@
 import 'server-only';
 import { clerkClient } from '@clerk/nextjs/server';
-import { StreamChat } from 'stream-chat';
+import { streamServerClient } from './stream';
 import { displayNameFor } from '@/models/profile';
 import type { FriendProfile, FriendsData } from '@/models/friends';
 
@@ -61,15 +61,7 @@ export function withId(ids: string[], id: string): string[] {
 }
 
 export { EMPTY as EMPTY_FRIENDS };
-
-export function streamServerClient(): StreamChat {
-    const apiKey = process.env.STREAM_API_KEY;
-    const apiSecret = process.env.STREAM_API_SECRET;
-    if (!apiKey || !apiSecret) {
-        throw new Error('STREAM_API_KEY or STREAM_API_SECRET is not set');
-    }
-    return StreamChat.getInstance(apiKey, apiSecret);
-}
+export { streamServerClient };
 
 /**
  * Tells a user's open Shear tabs that their friend list changed, so the

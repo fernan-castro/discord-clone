@@ -16,12 +16,26 @@ export default function ServerList(): JSX.Element {
     const { incoming, setFriendsOpen } = useFriendsContext();
     const [serverList, setServerList] = useState<DiscordServer[]>([]);
     const [initialized, setInitialized] = useState(false);
+    // Goes up when someone adds you to a channel (e.g. invites you to a server)
+    const [addedVersion, setAddedVersion] = useState(0);
+
+    useEffect(() => {
+        const subscription = client.on("notification.added_to_channel", () =>
+            setAddedVersion((version) => version + 1)
+        );
+        return () => subscription.unsubscribe();
+    }, [client]);
 
     const loadServerList = useCallback(async (): Promise<DiscordServer[]> => {
-        const channels = await client.queryChannels({
-            type: "messaging",
-            members: { $in: [client.userID as string] },
-        });
+        const channels = await client.queryChannels(
+            {
+                type: "messaging",
+                members: { $in: [client.userID as string] },
+            },
+            {},
+            // Stream returns only 10 channels unless asked for more (30 is the maximum)
+            { limit: 30 }
+        );
         return channels
             .map((channel: Channel) => ({
                 id: (channel.data?.data?.serverId as string) ?? channel.data?.data?.server,
@@ -53,9 +67,9 @@ export default function ServerList(): JSX.Element {
         return () => {
             cancelled = true;
         };
-        // refreshKey: reload after a server is created
+        // refreshKey: reload after a server is created; addedVersion: after being invited
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [loadServerList, refreshKey]);
+    }, [loadServerList, refreshKey, addedVersion]);
 
     return (
         <nav className="flex h-full flex-col items-center gap-2 overflow-y-auto bg-shear-rail py-3" aria-label="Servers">
