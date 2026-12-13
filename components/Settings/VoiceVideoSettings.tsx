@@ -319,36 +319,64 @@ function MicTest({ deviceId, options }: { deviceId: string; options: VoiceOption
     );
 }
 
-/** Plays a short "ding" through the chosen speakers. */
+const SPEAKER_SOUNDS = [
+    '/sounds/MIGUEL.mp3',
+    '/sounds/blush-rizz-sound-effect.mp3',
+    '/sounds/dexter-meme.mp3',
+    '/sounds/enrique.mp3',
+    '/sounds/explosion-sound.mp3',
+    '/sounds/jovani-mosca.mp3',
+    '/sounds/jovani-vazquez-azul.mp3',
+    '/sounds/perrito-encerrado.mp3',
+    '/sounds/smooth-criminal.mp3',
+    '/sounds/undertaker.mp3',
+];
+
+/** Plays an MP3 sound through chosen speakers */
 function SpeakerTest({ deviceId }: { deviceId: string }): JSX.Element {
     const [playing, setPlaying] = useState(false);
+    const audioRef = useRef<HTMLAudioElement | null>(null);
+    const lastIndexRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        return () => {
+            audioRef.current?.pause();
+            audioRef.current = null;
+        };
+    }, []);
 
     async function play() {
+        if (playing || SPEAKER_SOUNDS.length === 0) return;
         setPlaying(true);
-        const audioContext = new AudioContext();
+
+        let currentIndex = Math.floor(Math.random() * SPEAKER_SOUNDS.length);
+        if (SPEAKER_SOUNDS.length > 1 && currentIndex === lastIndexRef.current) {
+            currentIndex = (currentIndex + 1) % SPEAKER_SOUNDS.length;
+        }
+        lastIndexRef.current = currentIndex;
+
+        const audio = new Audio(SPEAKER_SOUNDS[currentIndex]);
+        audioRef.current = audio;
+
         try {
-            const withSink = audioContext as AudioContext & { setSinkId?: (id: string) => Promise<void> };
+            const withSink = audio as HTMLAudioElement & { setSinkId?: (id: string) => Promise<void> };
             if (deviceId !== 'default' && withSink.setSinkId) {
                 await withSink.setSinkId(deviceId);
             }
-            const now = audioContext.currentTime;
-            for (const [frequency, start] of [
-                [660, 0],
-                [880, 0.18],
-            ]) {
-                const oscillator = audioContext.createOscillator();
-                const gain = audioContext.createGain();
-                oscillator.frequency.value = frequency;
-                gain.gain.setValueAtTime(0.0001, now + start);
-                gain.gain.exponentialRampToValueAtTime(0.3, now + start + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + start + 0.35);
-                oscillator.connect(gain).connect(audioContext.destination);
-                oscillator.start(now + start);
-                oscillator.stop(now + start + 0.4);
-            }
-            await new Promise((resolve) => setTimeout(resolve, 700));
+
+            await new Promise<void>((resolve, reject) => {
+                audio.onended = () => resolve();
+                audio.onerror = () => reject(new Error('Failed to load or play MP3'));
+                audio.play().catch(reject);
+            });
+        } catch (err) {
+            console.error('[settings] speaker test failed', err);
         } finally {
-            await audioContext.close();
+            audio.pause();
+            audio.currentTime = 0;
+            if (audioRef.current === audio) {
+                audioRef.current = null;
+            }
             setPlaying(false);
         }
     }
