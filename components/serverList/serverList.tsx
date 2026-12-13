@@ -20,10 +20,15 @@ export default function ServerList(): JSX.Element {
     const [addedVersion, setAddedVersion] = useState(0);
 
     useEffect(() => {
-        const subscription = client.on("notification.added_to_channel", () =>
-            setAddedVersion((version) => version + 1)
-        );
-        return () => subscription.unsubscribe();
+        // Added to / removed from a channel, or a channel was deleted:
+        // the list of servers may have changed
+        const bump = () => setAddedVersion((version) => version + 1);
+        const subscriptions = [
+            client.on("notification.added_to_channel", bump),
+            client.on("notification.removed_from_channel", bump),
+            client.on("channel.deleted", bump),
+        ];
+        return () => subscriptions.forEach((subscription) => subscription.unsubscribe());
     }, [client]);
 
     const loadServerList = useCallback(async (): Promise<DiscordServer[]> => {

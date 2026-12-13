@@ -3,6 +3,7 @@ import { useDiscordContext } from "@/contexts/discordContext";
 import { useFriendsContext } from "@/contexts/friendsContext";
 import { Users } from "@/components/icons";
 import { useVoiceChannels } from "@/hooks/useVoiceChannels";
+import { useLiveChannelList } from "@/hooks/useLiveChannelList";
 import ChannelListTopBar from "./TopBar/ChannelListTopBar";
 import CategoryItem from "./CategoryItems";
 import CustomChannelPreview from "./CustomChannelPreview";
@@ -14,6 +15,8 @@ import InviteDialog from "./InviteDialog/InviteDialog";
 export function CustomChannelList(): JSX.Element {
     const { server, channelsByCategories } = useDiscordContext();
     const voiceChannels = useVoiceChannels(server?.name);
+    // New / removed / renamed channels show up without a page refresh
+    useLiveChannelList();
     const serverName = server?.name || "Direct Messages";
     const { friendsOpen, setFriendsOpen, incoming } = useFriendsContext();
 
