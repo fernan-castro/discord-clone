@@ -48,7 +48,8 @@ export function FriendsContextProvider({ children }: { children: React.ReactNode
 
     const reload = useCallback(async () => {
         try {
-            const response = await fetch('/api/friends');
+            // no-store: always ask the server, never reuse an old answer
+            const response = await fetch('/api/friends', { cache: 'no-store' });
             if (!response.ok) throw new Error(`GET /api/friends failed (${response.status})`);
             const next: FriendsResponse = await response.json();
             setData(next);
@@ -88,9 +89,20 @@ export function FriendsContextProvider({ children }: { children: React.ReactNode
                 );
             }
         });
+        // Safety net: also refresh when you come back to the tab (e.g. if the
+        // live signal was missed while the computer was asleep)
+        const onVisible = () => {
+            if (document.visibilityState === 'visible') run();
+        };
+        document.addEventListener('visibilitychange', onVisible);
+        // ...and when the chat connection comes back after being offline
+        const reconnect = client.on('connection.recovered', run);
+
         return () => {
             cancelled = true;
             subscription.unsubscribe();
+            reconnect.unsubscribe();
+            document.removeEventListener('visibilitychange', onVisible);
         };
     }, [client, reload]);
 
