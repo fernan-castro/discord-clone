@@ -1,7 +1,6 @@
 import { JSX } from "react";
 import {
     Attachment,
-    MessageRepliesCountButton,
     MessageText,
     ReactionsList,
     useMessageContext,
@@ -10,7 +9,7 @@ import Avatar from "@/components/Avatar";
 import MessageOptions from "./MessageOptions";
 
 export default function CustomMessage(): JSX.Element | null {
-    const { message, groupStyles, handleOpenThread, threadList } = useMessageContext();
+    const { message, groupStyles } = useMessageContext();
 
     if (message.type === "system") {
         return (
@@ -44,7 +43,7 @@ export default function CustomMessage(): JSX.Element | null {
                     <Avatar name={message.user?.name || message.user?.id} image={message.user?.image} size={40} />
                 ) : (
                     createdAt && (
-                        <span className="invisible block pt-1 text-right text-[11px] text-shear-faint group-hover:visible">
+                        <span className="invisible block pt-1 text-right text-[10px] whitespace-nowrap text-shear-faint group-hover:visible">
                             {createdAt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
                         </span>
                     )
@@ -85,12 +84,6 @@ export default function CustomMessage(): JSX.Element | null {
                     </div>
                 )}
 
-                {!threadList && !!message.reply_count && (
-                    <MessageRepliesCountButton
-                        onClick={handleOpenThread}
-                        reply_count={message.reply_count}
-                    />
-                )}
             </div>
 
             <MessageOptions />

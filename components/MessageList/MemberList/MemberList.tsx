@@ -12,7 +12,7 @@ import Avatar from '@/components/Avatar';
  */
 export default function MemberList(): JSX.Element | null {
     const { client } = useChatContext();
-    const { channel, thread } = useChannelStateContext();
+    const { channel } = useChannelStateContext();
     const { open } = useMemberListContext();
 
     // Re-render when someone comes online / goes offline, joins or changes their name
@@ -28,8 +28,8 @@ export default function MemberList(): JSX.Element | null {
         return () => subscriptions.forEach((subscription) => subscription.unsubscribe());
     }, [client, channel]);
 
-    // Hidden for DMs, when turned off, and while a thread is open (not enough room)
-    if (!open || thread || isDirectMessage(channel)) return null;
+    // Hidden for DMs and when turned off
+    if (!open || isDirectMessage(channel)) return null;
 
     const members = Object.values(channel.state.members).filter((member) => member.user);
     const byName = (a: ChannelMemberResponse, b: ChannelMemberResponse) =>
