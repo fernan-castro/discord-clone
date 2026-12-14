@@ -60,11 +60,10 @@ export default function ServerList(): JSX.Element {
             .then((servers) => {
                 if (cancelled) return;
                 setServerList(servers);
-                // Open the first server the very first time the app loads
-                if (!initialized && servers.length > 0) {
-                    changeServer(servers[0], client);
-                } else if (!initialized) {
+                // The app always starts on the Direct Messages home (Friends page)
+                if (!initialized) {
                     changeServer(undefined, client);
+                    setFriendsOpen(true);
                 }
                 setInitialized(true);
             })
