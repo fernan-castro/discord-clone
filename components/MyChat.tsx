@@ -8,7 +8,6 @@ import {
     ChannelList,
     MessageList,
     MessageInput,
-    Thread,
     Window,
 } from 'stream-chat-react';
 import { StreamVideo } from '@stream-io/video-react-sdk';
@@ -112,7 +111,6 @@ function MainArea(): JSX.Element {
                         <MessageInput maxRows={10} />
                     </Window>
                     <MemberList />
-                    <Thread />
                 </Channel>
             </div>
             {showCall && <MyCall />}

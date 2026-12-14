@@ -322,6 +322,10 @@ export function UserMinus({ className = "h-5 w-5" }: IconProps): JSX.Element {
     );
 }
 
+export function Reply({ className = "h-5 w-5" }: IconProps): JSX.Element {
+    return <Icon className={className} paths={["M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3"]} />;
+}
+
 /** Shear's logo: a pair of shears. */
 export function ShearLogo({ className = "h-6 w-6" }: IconProps): JSX.Element {
     return (
