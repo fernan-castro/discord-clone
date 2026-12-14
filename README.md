@@ -25,13 +25,13 @@ voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 - [x] Add friends system
 - [ ] Changing how to add icon when creating server (it takes url i want it to take an image)
 - [ ] Implement the buttons on the server top bar area(the one that has server boost, invite people, server settings, etc)
-- [ ] A member list on the right side with online and offline sections.
+- [x] A member list on the right side with online and offline sections.
 - [ ] A real "server" object. Right now a server is just channels sharing a name, so renaming or deleting one is hard, and two servers with the same name get mixed up. Consider storing servers somewhere (for example a Stream channel per server, or a small database).
 - [ ] Invite links, so people can join a server without being picked one by one.
-- [ ] New members should get access to all of the server's channels. Right now each channel has its own member list.
+- [x] New members should get access to all of the server's channels. Right now each channel has its own member list.
 - [ ] Rename and delete channels, and reorder them by dragging.
 - [ ] Unread and @mention badges on server icons.
-- [ ] A member list on the right side with online and offline sections.
+- [x] A member list on the right side with online and offline sections.
 - [ ] Let friend control your computer (?)
 
 ### Messages
@@ -54,7 +54,7 @@ voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 ### Profile and settings
 - [x] Make the gear button in the user panel open a settings page.
 - [x] Usernames and display names instead of emails.
-- [ ] Upload a profile picture.
+- [x] Upload a profile picture.
 - [ ] Status: online, idle, do not disturb, invisible, and a custom status.
 
 ### Frontend
@@ -72,7 +72,7 @@ voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 - [x] voice and video channels
 - [ ] finish servers buttons (settings, etc.)
 - [x] check limits on storage, connections, users, etc.
-- [ ] Autorefresh or autoupdate
+- [x] Autorefresh or autoupdate
 
 ### Hosting (Vercel)
 - [ ] Import the GitHub repo into Vercel
