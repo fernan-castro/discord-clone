@@ -69,7 +69,14 @@ export default function MyChat({
                         <ServerList />
 
                         {/* 2. Channels of the selected server */}
-                        <ChannelList List={CustomChannelList} filters={filters} sort={sort} />
+                        <ChannelList
+                            List={CustomChannelList}
+                            filters={filters}
+                            sort={sort}
+                            // Don't auto-open a channel on start: we show the Friends page.
+                            // Servers pick their first text channel (CustomChannelList).
+                            setActiveChannelOnMount={false}
+                        />
 
                         {/* 3. Main area: a text channel or a voice call */}
                         <MainArea />

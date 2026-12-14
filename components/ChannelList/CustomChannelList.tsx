@@ -1,4 +1,5 @@
-import { JSX } from "react";
+import { JSX, useEffect } from "react";
+import { useChatContext } from "stream-chat-react";
 import { useDiscordContext } from "@/contexts/discordContext";
 import { useFriendsContext } from "@/contexts/friendsContext";
 import { Users } from "@/components/icons";
@@ -17,6 +18,20 @@ export function CustomChannelList(): JSX.Element {
     const voiceChannels = useVoiceChannels(server?.name);
     // New / removed / renamed channels show up without a page refresh
     useLiveChannelList();
+
+    // When you open a server, select its first text channel, unless the
+    // channel you're in already belongs to this server (e.g. after a reload
+    // of the list because someone made a new channel).
+    const { channel: activeChannel, setActiveChannel } = useChatContext();
+    useEffect(() => {
+        if (!server) return;
+        const serverChannels = Array.from(channelsByCategories.values()).flat();
+        if (serverChannels.length === 0) return;
+        if (activeChannel && serverChannels.some((channel) => channel.cid === activeChannel.cid)) return;
+        setActiveChannel(serverChannels[0]);
+        // Only re-check when the server or its channels change
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [server, channelsByCategories]);
     const serverName = server?.name || "Direct Messages";
     const { friendsOpen, setFriendsOpen, incoming } = useFriendsContext();
 
