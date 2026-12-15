@@ -6,6 +6,7 @@ import "@stream-io/video-react-sdk/dist/css/styles.css";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { DiscordContextProvider } from "@/contexts/discordContext";
+import { Analytics } from "@vercel/analytics/next"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -44,6 +45,7 @@ export default function RootLayout({
       <html lang="en">
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
           <DiscordContextProvider>{children}</DiscordContextProvider>
+          <Analytics />
         </body>
       </html>
     </ClerkProvider>
