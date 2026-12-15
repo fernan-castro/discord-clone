@@ -44,12 +44,12 @@ voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 - [ ] Search messages.
 
 ### Sound
-- [ ] Join and leave sounds
-- [ ] Sound when someone else enters or leaves
-- [ ] Mute, unmute, deafen and undeafen sounds.
-- [ ] A new-message sound when the message is in a channel you're not looking at, or the tab isn't focused.
+- [x] Join and leave sounds
+- [x] Sound when someone else enters or leaves
+- [x] Mute, unmute, deafen and undeafen sounds.
+- [x] A new-message sound when the message is in a channel you're not looking at, or the tab isn't focused.
 - [ ] A ringtone for incoming DM calls (once DM calls exist).
-- [ ] A sound settings section: master volume and an on/off switch for each sound.
+- [x] A sound settings section: master volume and an on/off switch for each sound.
 
 ### Profile and settings
 - [x] Make the gear button in the user panel open a settings page.
@@ -115,7 +115,7 @@ voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat
 - [ ] Collect feedback and bugs in a list (or GitHub Issues)
 - [ ] Check Vercel logs and Stream / Clerk dashboards for errors and usage
 - [ ] Phone layout (drawer sidebar, bigger buttons, long-press message menu)
-- [ ] Sound effects (join/leave voice, mute, new message, @mention ping)
+- [x] Sound effects (join/leave voice, mute, new message, @mention ping)
 - [ ] Start DMs and DM calls
 - [ ] Make server menu items work (invite people, settings, leave server)
 - [ ] Unread / mention badges on servers

@@ -18,6 +18,7 @@ import CustomChannelHeader from './MessageList/CustomChannelHeader/CustomChannel
 import CustomMessage from './MessageList/CustomMessage/CustomMessage';
 import EmptyChannel from './MessageList/EmptyChannel';
 import MyCall from './MyCall/MyCall';
+import MessageSounds from './MessageSounds';
 import FullScreenLoader from './FullScreenLoader';
 import { VoiceContextProvider, useVoiceContext } from '@/contexts/voiceContext';
 import { FriendsContextProvider, useFriendsContext } from '@/contexts/friendsContext';
@@ -63,6 +64,7 @@ export default function MyChat({
                 <VoiceContextProvider>
                     <FriendsContextProvider>
                     <MemberListContextProvider>
+                    <MessageSounds />
                     <section className="layout">
                         {/* 1. Servers */}
                         <ServerList />
