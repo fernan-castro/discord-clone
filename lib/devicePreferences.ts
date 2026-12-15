@@ -51,7 +51,7 @@ export function setPreferredDevice(kind: DeviceKind, device: MediaDeviceInfo | {
     }
 }
 
-/** Extra voice options that are Shear's own. */
+/** Extra voice options that are Gloom's own. */
 export type VoiceOptions = {
     noiseSuppression: boolean;
     echoCancellation: boolean;

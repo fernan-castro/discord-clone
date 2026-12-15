@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     } catch (err) {
         console.error("[/api/friends/dm]", err);
         return Response.json(
-            { error: "Couldn't open the DM. Your friend may need to open Shear once first." },
+            { error: "Couldn't open the DM. Your friend may need to open Gloom once first." },
             { status: 502 }
         );
     }

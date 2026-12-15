@@ -1,5 +1,5 @@
 /**
- * Shear has two names per person, like Discord:
+ * Gloom has two names per person, like Discord:
  * - username: unique, used for @mentions. Stored and checked by Clerk.
  * - display name: shown in chat, anything you like, not unique. Stored in
  *   Clerk's `unsafeMetadata.displayName` (metadata the user may edit).

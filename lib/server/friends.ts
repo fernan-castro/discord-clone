@@ -64,9 +64,9 @@ export { EMPTY as EMPTY_FRIENDS };
 export { streamServerClient };
 
 /**
- * Tells a user's open Shear tabs that their friend list changed, so the
+ * Tells a user's open Gloom tabs that their friend list changed, so the
  * Friends page updates right away. Fails quietly if they have never opened
- * Shear (they don't exist in Stream yet).
+ * Gloom (they don't exist in Stream yet).
  */
 export async function notifyFriendsChanged(userIds: string[]) {
     const client = streamServerClient();

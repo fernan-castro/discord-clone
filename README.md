@@ -1,4 +1,4 @@
-# Shear
+# Gloom
 
 A Discord-style chat app: servers, text channels, direct messages and
 voice/video channels. Built with Next.js, Clerk (sign-in), Stream Chat

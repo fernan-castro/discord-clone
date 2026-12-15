@@ -1,5 +1,5 @@
 import { JSX } from 'react';
-import { ShearLogo } from './icons';
+import { AppLogo } from './icons';
 
 export default function FullScreenLoader({
     message,
@@ -15,7 +15,7 @@ export default function FullScreenLoader({
                     spinning ? 'animate-pulse' : ''
                 }`}
             >
-                <ShearLogo className="h-9 w-9" />
+                <AppLogo className="h-9 w-9" />
             </div>
             {message && <p className="text-sm font-medium">{message}</p>}
         </main>

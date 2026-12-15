@@ -312,7 +312,7 @@ function AddFriend(): JSX.Element {
         <section className="max-w-2xl">
             <h2 className="text-base font-semibold text-shear-strong uppercase">Add Friend</h2>
             <p className="mt-1 text-sm text-shear-muted">
-                You can add friends with their Shear username.
+                You can add friends with their Gloom username.
             </p>
             <form
                 onSubmit={submit}

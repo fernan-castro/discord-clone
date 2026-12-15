@@ -83,7 +83,7 @@ export default function InviteDialog(): JSX.Element {
             <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
                 {friends.length === 0 ? (
                     <p className="py-6 text-center text-sm text-shear-faint">
-                        No friends yet. Add some from the Friends page (click the Shear logo, top left).
+                        No friends yet. Add some from the Friends page (click the Gloom logo, top left).
                     </p>
                 ) : (
                     <ul className="space-y-0.5">

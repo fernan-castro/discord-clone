@@ -92,7 +92,7 @@ export default function VoiceVideoSettings(): JSX.Element {
 
             {!hasLabels && (
                 <div className="flex items-center justify-between gap-4 rounded-md bg-shear-accent/15 p-3 text-sm text-shear-text">
-                    <span>Allow Shear to use your microphone and camera to see their names here.</span>
+                    <span>Allow Gloom to use your microphone and camera to see their names here.</span>
                     <button type="button" className="btn-primary shrink-0 py-2" onClick={allowAccess}>
                         Allow access
                     </button>
@@ -271,7 +271,7 @@ function MicTest({ deviceId, options }: { deviceId: string; options: VoiceOption
                 tick();
             })
             .catch(() => {
-                setError("Couldn't use that microphone. Check that Shear is allowed to use it.");
+                setError("Couldn't use that microphone. Check that Gloom is allowed to use it.");
                 setTesting(false);
             });
 
@@ -419,7 +419,7 @@ function CameraPreview({ deviceId }: { deviceId: string }): JSX.Element {
                 if (videoRef.current) videoRef.current.srcObject = mediaStream;
             })
             .catch(() => {
-                setError("Couldn't use that camera. Check that Shear is allowed to use it.");
+                setError("Couldn't use that camera. Check that Gloom is allowed to use it.");
                 setOn(false);
             });
         return () => {

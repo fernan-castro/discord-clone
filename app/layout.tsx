@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shear",
+  title: "Gloom",
   description: "Chat, talk and hang out with your friends.",
 };
 

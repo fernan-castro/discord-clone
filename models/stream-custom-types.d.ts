@@ -1,9 +1,9 @@
-// Tells TypeScript about the extra fields Shear stores on Stream Chat channels.
+// Tells TypeScript about the extra fields Gloom stores on Stream Chat channels.
 // See: https://getstream.io/chat/docs/sdk/react/guides/typescript_and_custom_data_types/
 import 'stream-chat';
 
 declare module 'stream-chat' {
-    /** Custom events Shear's server sends (see lib/server/friends.ts) */
+    /** Custom events Gloom's server sends (see lib/server/friends.ts) */
     interface CustomEventTypes {
         'friends.updated': true;
     }

@@ -6,7 +6,7 @@ import { Channel } from "stream-chat";
 import { useDiscordContext } from "@/contexts/discordContext";
 import { useVoiceContext } from "@/contexts/voiceContext";
 import { useFriendsContext } from "@/contexts/friendsContext";
-import { Plus, ShearLogo } from "@/components/icons";
+import { Plus, AppLogo } from "@/components/icons";
 import { useRailTooltip } from "./RailTooltip";
 
 export default function ServerList(): JSX.Element {
@@ -92,7 +92,7 @@ export default function ServerList(): JSX.Element {
                             : "bg-shear-main text-shear-text group-hover:bg-shear-accent group-hover:text-white"
                     }`}
                 >
-                    <ShearLogo className="h-7 w-7" />
+                    <AppLogo className="h-7 w-7" />
                 </span>
                 {/* Red badge: friend requests waiting for you */}
                 {incoming.length > 0 && (

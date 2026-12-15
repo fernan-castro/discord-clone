@@ -1,5 +1,5 @@
 /**
- * Shear's sound effects.
+ * Gloom's sound effects.
  *
  * Every sound is synthesized right here with the Web Audio API: a few
  * oscillators shaped by volume envelopes. There are no audio files and
@@ -31,7 +31,7 @@ export const SOUND_LABELS: Record<SoundId, { label: string; description: string 
     undeafen: { label: 'Undeafen', description: 'When you turn your sound back on.' },
     message: {
         label: 'New message',
-        description: "A message in a channel you're not looking at, or while Shear is in the background.",
+        description: "A message in a channel you're not looking at, or while Gloom is in the background.",
     },
     mention: { label: '@mention', description: 'When someone mentions you.' },
 };

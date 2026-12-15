@@ -326,25 +326,10 @@ export function Reply({ className = "h-5 w-5" }: IconProps): JSX.Element {
     return <Icon className={className} paths={["M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3"]} />;
 }
 
-/** Shear's logo: a pair of shears. */
-export function ShearLogo({ className = "h-6 w-6" }: IconProps): JSX.Element {
-    return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={2}
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className={className}
-        >
-            <circle cx="6" cy="6" r="3" />
-            <circle cx="6" cy="18" r="3" />
-            <path d="M20 4 8.12 15.88" />
-            <path d="M14.47 14.48 20 20" />
-            <path d="M8.12 8.12 12 12" />
-        </svg>
-    );
+/**
+ * Gloom's logo. Blank for now: put your logo here (an <svg> or an <img>)
+ * and it shows up everywhere the logo is used. `className` sets its size.
+ */
+export function AppLogo({ className = "h-6 w-6" }: IconProps): JSX.Element {
+    return <span aria-hidden="true" className={className} />;
 }

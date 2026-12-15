@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/*  Shear design tokens                                                */
+/*  Gloom design tokens                                                */
 /*  Use them as Tailwind classes: bg-shear-main, text-shear-muted, ... */
 /*  or in CSS as var(--color-shear-main).                              */
 /* ------------------------------------------------------------------ */
@@ -284,7 +284,7 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Stream Chat: match the Shear palette                               */
+/*  Stream Chat: match the Gloom palette                               */
 /* ------------------------------------------------------------------ */
 .str-chat.str-chat__theme-dark,
 .str-chat__theme-dark {
@@ -454,7 +454,7 @@ body {
 
 
 /* ------------------------------------------------------------------ */
-/*  Stream Video: match the Shear palette                              */
+/*  Stream Video: match the Gloom palette                              */
 /* ------------------------------------------------------------------ */
 .str-video.shear-call {
   --str-video__primary-color: var(--color-shear-accent);

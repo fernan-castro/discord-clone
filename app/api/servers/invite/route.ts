@@ -5,7 +5,7 @@ import { streamServerClient, videoServerClient } from "@/lib/server/stream";
 /**
  * POST /api/servers/invite { serverName, userIds }
  *
- * Adds friends to a server. A "server" in Shear is every channel that has the
+ * Adds friends to a server. A "server" in Gloom is every channel that has the
  * same `data.server` name, plus the voice channels (calls) tagged with that
  * server name, so inviting someone = adding them to all of those.
  *
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
     } catch (err) {
         console.error("[/api/servers/invite]", err);
         return Response.json(
-            { error: "Couldn't add them to every channel. Your friend may need to open Shear once first." },
+            { error: "Couldn't add them to every channel. Your friend may need to open Gloom once first." },
             { status: 502 }
         );
     }

@@ -4,7 +4,7 @@ import { UserProfile } from '@clerk/nextjs';
 /**
  * Settings > Account & Security: emails, password, Google and signed-in
  * devices. This is Clerk's own component (it handles verification codes and
- * the "confirm it's you" step), styled to match Shear.
+ * the "confirm it's you" step), styled to match Gloom.
  *
  * Name, picture and username are edited in My Profile instead, and deleting
  * the account is hidden for now (it would leave your chat data behind), so

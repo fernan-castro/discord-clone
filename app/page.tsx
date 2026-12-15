@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { SignInButton, SignUpButton, useUser } from "@clerk/nextjs";
 import { User } from "stream-chat";
 import MyChat from "@/components/MyChat";
-import { ShearLogo } from "@/components/icons";
+import { AppLogo } from "@/components/icons";
 import FullScreenLoader from "@/components/FullScreenLoader";
 import ProfileForm from "@/components/Profile/ProfileForm";
 import { syncProfile } from "@/lib/syncProfile";
@@ -57,7 +57,7 @@ export default function Home() {
 
     init().catch((err) => {
       console.error(err);
-      setError("Could not connect to Shear. Please refresh the page.");
+      setError("Could not connect to Gloom. Please refresh the page.");
     });
     // Only re-run when the person changes or gets a username, not on every
     // Clerk update (editing the profile syncs on its own).
@@ -93,7 +93,7 @@ function ChooseUsername() {
       <div className="w-full max-w-md rounded-xl bg-shear-main p-8 shadow-2xl">
         <h1 className="text-center text-2xl font-bold text-shear-strong">Choose your username</h1>
         <p className="mt-2 mb-6 text-center text-sm text-shear-muted">
-          This is how your friends find and @mention you on Shear. You can change it
+          This is how your friends find and @mention you on Gloom. You can change it
           later.
         </p>
         {/* Saving updates the Clerk user, which shows the app automatically */}
@@ -111,9 +111,9 @@ function Welcome() {
 
       <div className="relative w-full max-w-md rounded-xl bg-shear-main p-10 text-center shadow-2xl">
         <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-shear-accent text-white">
-          <ShearLogo className="h-9 w-9" />
+          <AppLogo className="h-9 w-9" />
         </div>
-        <h1 className="text-3xl font-bold text-shear-strong">Welcome to Shear</h1>
+        <h1 className="text-3xl font-bold text-shear-strong">Welcome to Gloom</h1>
         <p className="mt-2 text-shear-muted">
           Chat, talk and hang out with your friends in servers, text channels and voice
           channels.
