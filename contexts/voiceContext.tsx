@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Call, CallingState, useStreamVideoClient } from '@stream-io/video-react-sdk';
 import { microphoneConstraints } from '@/lib/devicePreferences';
+import { playSound } from '@/lib/sounds';
 
 type VoiceState = {
     /** The call you are connected to (or connecting to). */
@@ -68,6 +69,10 @@ export function VoiceContextProvider({ children }: { children: React.ReactNode }
         // Set when this effect is cleaned up (you left, switched channel, or
         // React re-ran the effect), so a late result is ignored.
         let cancelled = false;
+        const unsubscribers: Array<() => void> = [];
+        // True once connected, so leaving plays the leave sound even if the
+        // call's own hang-up button already left the call.
+        let joined = false;
 
         const join = async () => {
             // Like Discord: join with the camera off. It can be turned on
@@ -86,6 +91,38 @@ export function VoiceContextProvider({ children }: { children: React.ReactNode }
             if (deafenedRef.current) {
                 newCall.speaker.setVolume(0);
             }
+            if (cancelled) return;
+            joined = true;
+            playSound('join');
+
+            // Someone else joins or leaves: compare who is in the call now
+            // with who was there before.
+            let present = new Set(newCall.state.participants.map((p) => p.sessionId));
+            const participantsSub = newCall.state.participants$.subscribe((participants) => {
+                const now = new Set(participants.map((p) => p.sessionId));
+                const joined = participants.some((p) => !p.isLocalParticipant && !present.has(p.sessionId));
+                const left = [...present].some((id) => !now.has(id));
+                present = now;
+                if (joined) playSound('userJoin');
+                else if (left) playSound('userLeave');
+            });
+            unsubscribers.push(() => participantsSub.unsubscribe());
+
+            // The mute button inside the call view talks to Stream directly:
+            // keep our state in step and play the sound for it too.
+            const micSub = newCall.microphone.state.status$.subscribe((status) => {
+                if (deafenedRef.current) return;
+                if (status === 'disabled' && !micMutedRef.current) {
+                    micMutedRef.current = true;
+                    setMicMutedState(true);
+                    playSound('mute');
+                } else if (status === 'enabled' && micMutedRef.current) {
+                    micMutedRef.current = false;
+                    setMicMutedState(false);
+                    playSound('unmute');
+                }
+            });
+            unsubscribers.push(() => micSub.unsubscribe());
         };
 
         join().catch((err) => {
@@ -97,7 +134,9 @@ export function VoiceContextProvider({ children }: { children: React.ReactNode }
 
         return () => {
             cancelled = true;
+            unsubscribers.forEach((unsubscribe) => unsubscribe());
             setCall(undefined);
+            if (joined) playSound('leave');
             if (newCall.state.callingState !== CallingState.LEFT) {
                 newCall.leave().catch((err) => console.error('[Voice] Failed to leave call', err));
             }
@@ -120,7 +159,16 @@ export function VoiceContextProvider({ children }: { children: React.ReactNode }
     }, []);
 
     const setMicMuted = useCallback((next: boolean) => {
+        if (next === micMutedRef.current && !(!next && deafened)) return;
+        // Update the ref now so the call's mic listener doesn't play it twice
+        micMutedRef.current = next;
         setMicMutedState(next);
+        if (!next && deafened) {
+            deafenedRef.current = false;
+            playSound('undeafen');
+        } else {
+            playSound(next ? 'mute' : 'unmute');
+        }
         if (call) {
             (next ? call.microphone.disable() : call.microphone.enable()).catch((err) =>
                 console.error(err)
@@ -135,7 +183,9 @@ export function VoiceContextProvider({ children }: { children: React.ReactNode }
 
     const toggleDeafened = useCallback(() => {
         const next = !deafened;
+        deafenedRef.current = next;
         setDeafened(next);
+        playSound(next ? 'deafen' : 'undeafen');
         if (call) {
             call.speaker.setVolume(next ? 0 : 1);
             if (next) {

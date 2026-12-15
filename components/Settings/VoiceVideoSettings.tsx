@@ -201,7 +201,7 @@ function DeviceSelect({
     );
 }
 
-function Toggle({
+export function Toggle({
     label,
     description,
     checked,

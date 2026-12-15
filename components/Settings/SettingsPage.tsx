@@ -5,8 +5,9 @@ import { syncProfile } from '@/lib/syncProfile';
 import MyProfile from './MyProfile';
 import AccountSecurity from './AccountSecurity';
 import VoiceVideoSettings from './VoiceVideoSettings';
+import SoundSettings from './SoundSettings';
 
-export type SettingsSection = 'profile' | 'account' | 'voice';
+export type SettingsSection = 'profile' | 'account' | 'voice' | 'sounds';
 
 const SECTIONS: Array<{ group: string; items: Array<{ id: SettingsSection; label: string }> }> = [
     {
@@ -18,7 +19,10 @@ const SECTIONS: Array<{ group: string; items: Array<{ id: SettingsSection; label
     },
     {
         group: 'App Settings',
-        items: [{ id: 'voice', label: 'Voice & Video' }],
+        items: [
+            { id: 'voice', label: 'Voice & Video' },
+            { id: 'sounds', label: 'Sounds' },
+        ],
     },
 ];
 
@@ -102,6 +106,7 @@ export default function SettingsPage({
                         {section === 'profile' && <MyProfile />}
                         {section === 'account' && <AccountSecurity />}
                         {section === 'voice' && <VoiceVideoSettings />}
+                        {section === 'sounds' && <SoundSettings />}
                     </div>
                     <div className="sticky top-0 flex h-fit shrink-0 flex-col items-center gap-1">
                         <button
